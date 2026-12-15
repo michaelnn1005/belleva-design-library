@@ -209,14 +209,6 @@ function GuaranteeCard() {
   );
 }
 
-/* ---------- Proof ---------- */
-
-const PROOF = [
-  { label: "Day 1", alt: "Gel-X set on day 1", image: IMAGES["proof-day1"] },
-  { label: "Day 7", alt: "The same Gel-X set on day 7", image: IMAGES["proof-day7"] },
-  { label: "Day 14", alt: "The same Gel-X set on day 14", image: IMAGES["proof-day14"] },
-];
-
 /* ---------- Ask ---------- */
 
 const ASKS = [
@@ -324,43 +316,8 @@ function StandardPage() {
           </div>
         </section>
 
-        {/* THE PROOF: the same set on day 1, 7 and 14 */}
-        <section className={`bg-cream py-16 md:py-20 lg:py-28`}>
-          <div className={`mx-auto max-w-[1200px] ${PAD}`}>
-            <FadeUp className="md:flex md:items-end md:justify-between md:gap-10">
-              <div>
-                <p className={`${EYEBROW} text-gold`}>The proof</p>
-                <h2 className={`mt-3 max-w-[620px] ${H2} text-forest`}>One set. Two weeks. No retouching.</h2>
-              </div>
-              <p className="mt-4 max-w-[340px] text-[15px] leading-[1.6] text-forest/70 md:mt-0 md:text-right">
-                Photographed by us, on a client, with her permission.
-              </p>
-            </FadeUp>
-          </div>
-
-          <div className="mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-6 px-6 [scrollbar-width:none] md:mx-auto md:grid md:max-w-[1200px] md:grid-cols-3 md:gap-6 md:overflow-visible md:px-10 lg:gap-8 lg:px-16 [&::-webkit-scrollbar]:hidden">
-            {PROOF.map((p) => (
-              <figure key={p.label} className="w-[72%] shrink-0 snap-start md:w-auto">
-                <div className="aspect-[4/5] overflow-hidden bg-background">
-                  <Img
-                    image={p.image}
-                    alt={p.alt}
-                    sizes="(min-width: 768px) 33vw, 72vw"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <figcaption className="mt-3 flex items-center gap-3 text-[12px] uppercase tracking-[0.14em] text-gold">
-                  <span className="h-px w-6 bg-gold/60" aria-hidden="true" />
-                  {p.label}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <p className={`mt-4 ${PAD} text-[13px] text-forest/55 md:hidden`}>Swipe to day 14 →</p>
-        </section>
-
         {/* THINGS YOU'RE ALLOWED TO ASK — linked from the home page as /standard#ask */}
-        <section id="ask" className={`scroll-mt-20 bg-background ${PAD} py-16 md:py-20 lg:py-28`}>
+        <section id="ask" className={`scroll-mt-20 bg-cream ${PAD} py-16 md:py-20 lg:py-28`}>
           <div className="mx-auto max-w-[1200px]">
             <FadeUp>
               <p className={`${EYEBROW} text-gold`}>Things you’re allowed to ask</p>
@@ -381,7 +338,7 @@ function StandardPage() {
         </section>
 
         {/* YOUR APPOINTMENT: five steps in a row */}
-        <section className={`bg-cream ${PAD} py-16 md:py-20 lg:py-28`}>
+        <section className={`bg-background ${PAD} py-16 md:py-20 lg:py-28`}>
           <div className="mx-auto max-w-[1200px]">
             <FadeUp className="lg:flex lg:items-end lg:justify-between lg:gap-10">
               <div>
