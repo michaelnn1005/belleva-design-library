@@ -768,3 +768,6 @@
 @media (prefers-reduced-motion: reduce) {
   .reveal-caption { animation: none; }
 }
+
+/* Inside Belleva: the current shot's progress segment fills while it holds */
+@keyframes tour-fill { from { width: 0%; } to { width: 100%; } }

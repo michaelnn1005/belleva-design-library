@@ -15,6 +15,8 @@ import { AskChecklist, AskHeading, TrayEvidence } from "@/components/home/Standa
 import { BridalStory } from "@/components/home/BridalStory";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
 import { IMAGES, type OptimizedImage } from "@/lib/images";
+import { SalonTour } from "@/components/home/SalonTour";
+import { ClientReviews } from "@/components/home/ClientReviews";
 
 // Finished sets from the salon's own posts (photos in scripts/originals/gallery-*).
 // Add a set: drop its photo there, run scripts/optimize-images.ts, add a line here.
@@ -224,23 +226,6 @@ const CLIENT_QUOTES: { name: string; text: string }[] = [
     text: "She made sure everything was good for me on every step of the process and was very gentle on my natural nails.",
   },
 ];
-
-function QuoteCard({
-  quote,
-}: {
-  quote: { name: string; text: string };
-}) {
-  return (
-    <figure className="w-[280px] sm:w-[340px] md:w-[380px] lg:w-[420px] shrink-0 pr-10 sm:pr-14 md:pr-16">
-      <blockquote className="font-display text-[18px] sm:text-[20px] lg:text-[22px] italic leading-[1.5] text-forest">
-        {quote.text}
-      </blockquote>
-      <figcaption className="mt-4 text-[11px] uppercase tracking-[2px] text-forest/80 font-medium">
-        {quote.name}
-      </figcaption>
-    </figure>
-  );
-}
 
 function Placeholder({
   tone,
@@ -464,7 +449,6 @@ function Index() {
     el.style.borderTopRightRadius = r;
   });
   const [showBar, setShowBar] = useState(false);
-  const [quotesPaused, setQuotesPaused] = useState(false);
   const [heroPassed, setHeroPassed] = useState(false);
 
   useEffect(() => {
@@ -561,31 +545,11 @@ function Index() {
         </div>
       </section>
 
-      <section className="bg-cream py-24 md:py-20 lg:py-28">
-        <p className="eyebrow mx-auto max-w-[1248px] md:max-w-[1280px] lg:max-w-[1328px] px-6 md:px-10 lg:px-16">From our clients</p>
-        <div
-          className={`mt-12 overflow-hidden ${quotesPaused ? "marquee-paused" : ""}`}
-          style={{
-            WebkitMaskImage:
-              "linear-gradient(to right, transparent 0, black 60px, black calc(100% - 60px), transparent 100%)",
-            maskImage:
-              "linear-gradient(to right, transparent 0, black 60px, black calc(100% - 60px), transparent 100%)",
-          }}
-          onPointerDown={() => setQuotesPaused(true)}
-          onPointerUp={() => setQuotesPaused(false)}
-          onPointerCancel={() => setQuotesPaused(false)}
-          onPointerLeave={() => setQuotesPaused(false)}
-        >
-          <div className="marquee-track flex items-start">
-            {CLIENT_QUOTES.map((quote) => (
-              <QuoteCard key={quote.name} quote={quote} />
-            ))}
-            {CLIENT_QUOTES.map((quote) => (
-              <QuoteCard key={`${quote.name}-dup`} quote={quote} />
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* A few seconds per shot of the salon, opening on a tech painting a set. */}
+      <SalonTour />
+
+      {/* Google reviews, one at a time over a photo of the salon. */}
+      <ClientReviews quotes={CLIENT_QUOTES} />
 
       <PhoneBridal />
 
