@@ -30,9 +30,30 @@ export type BridalLeadInput = z.infer<typeof bridalLeadSchema>;
 export const submitBridalLead = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => bridalLeadSchema.parse(data))
   .handler(async ({ data }) => {
+    // The salon gets every sign-up by email and in the team sheet. The database copy is
+    // optional (only where SUPABASE_URL is set, i.e. on Lovable), so the form keeps working
+    // on Cloudflare without Lovable. A sign-up counts as received if ANY of them took it.
+    const [saved, notified] = await Promise.all([saveToDatabase(data), notifySalon(data)]);
+
+    if (!saved && notified === 0) {
+      return {
+        ok: false as const,
+        error: "Something went wrong sending your sign-up. Please call us instead.",
+      };
+    }
+
+    return { ok: true as const };
+  });
+
+/** Optional copy in the Lovable database. True if saved; false if not set up or it failed. */
+async function saveToDatabase(data: BridalLeadInput): Promise<boolean> {
+  const url = process.env["SUPABASE_URL"];
+  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+  if (!url || !key) return false;
+  try {
     const supabase = createClient<Database>(
-      process.env["SUPABASE_URL"]!,
-      process.env["SUPABASE_PUBLISHABLE_KEY"]!,
+      url,
+      key,
       {
         auth: {
           persistSession: false,
@@ -42,7 +63,6 @@ export const submitBridalLead = createServerFn({ method: "POST" })
         global: {
           fetch: (input, init) => {
             const h = new Headers(init?.headers);
-            const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
             if (h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization");
             h.set("apikey", key);
             return fetch(input, { ...init, headers: h });
@@ -65,21 +85,18 @@ export const submitBridalLead = createServerFn({ method: "POST" })
 
     if (error) {
       console.error("bridal_leads insert failed:", error.message);
-      return {
-        ok: false as const,
-        error: "Something went wrong sending your sign-up. Please call us instead.",
-      };
+      return false;
     }
-
-    // The sign-up is saved. Tell the salon (email + team sheet); these never block or fail
-    // the bride's submission.
-    await notifySalon(data);
-
-    return { ok: true as const };
-  });
+    return true;
+  } catch (e) {
+    console.error("bridal_leads insert error:", e);
+    return false;
+  }
+}
 
 // ---------- notifications ----------
-// Secrets (set in Lovable → Cloud → Secrets; each one is optional):
+// Secrets (Cloudflare → Worker → Settings → Variables and Secrets; on Lovable: Cloud → Secrets).
+// The form needs at least the email or the sheet set up:
 //   RESEND_API_KEY         email via resend.com; without a custom domain Resend only delivers
 //                          to the address that owns the Resend account, which is all we need
 //   BRIDAL_NOTIFY_EMAIL    where the email goes (default bellevanailsdenton@gmail.com)
@@ -112,9 +129,10 @@ function describeDate(iso: string) {
   return { pretty, days };
 }
 
-async function notifySalon(lead: BridalLeadInput) {
+/** Emails the salon and adds a sheet row. Returns how many of the two went through. */
+async function notifySalon(lead: BridalLeadInput): Promise<number> {
   const { pretty, days } = describeDate(lead.weddingDate);
-  const tasks: Promise<unknown>[] = [];
+  const tasks: Promise<boolean>[] = [];
 
   const resendKey = process.env["RESEND_API_KEY"];
   if (resendKey) {
@@ -160,6 +178,7 @@ async function notifySalon(lead: BridalLeadInput) {
         signal: AbortSignal.timeout(6000),
       }).then(async (r) => {
         if (!r.ok) console.error("bridal email failed:", r.status, await r.text());
+        return r.ok;
       }),
     );
   }
@@ -186,6 +205,7 @@ async function notifySalon(lead: BridalLeadInput) {
         signal: AbortSignal.timeout(6000),
       }).then((r) => {
         if (!r.ok) console.error("bridal sheet failed:", r.status);
+        return r.ok;
       }),
     );
   }
@@ -193,4 +213,5 @@ async function notifySalon(lead: BridalLeadInput) {
   const results = await Promise.allSettled(tasks);
   for (const r of results)
     if (r.status === "rejected") console.error("bridal notify error:", r.reason);
+  return results.filter((r) => r.status === "fulfilled" && r.value).length;
 }

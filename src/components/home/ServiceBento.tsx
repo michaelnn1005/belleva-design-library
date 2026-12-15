@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Img } from "@/components/Img";
 import { IMAGES, type OptimizedImage } from "@/lib/images";
@@ -23,7 +23,7 @@ const TILES: Tile[] = [
     key: "nails",
     name: "Nails",
     hash: "nail-systems",
-    kicker: "Gel-X · Builder gel · Acrylic · Dipping · from $42",
+    kicker: "Gel-X · Builder gel · Acrylic · Dip · from $42",
     more: "Sets and designs, built to last two to three weeks.",
   },
   {
@@ -166,7 +166,18 @@ export function ServiceBento() {
             )}
             <span className="bento-frame" aria-hidden="true" />
             <span className="bento-text">
-              <span className="bento-kicker">{t.kicker}</span>
+              <span className="bento-kicker">
+                {/* on narrow desktops the line wraps between phrases, never inside one */}
+                {t.kicker.split(" · ").map((part, i, all) => (
+                  <Fragment key={part}>
+                    <span className="whitespace-nowrap">
+                      {part}
+                      {i < all.length - 1 && " ·"}
+                    </span>
+                    {i < all.length - 1 && " "}
+                  </Fragment>
+                ))}
+              </span>
               <span className="bento-name">{t.name}</span>
               <span className="bento-more">
                 <span className="block">{t.more}</span>

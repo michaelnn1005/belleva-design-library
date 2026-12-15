@@ -1,4 +1,5 @@
 import { canonicalLink, canonicalUrl } from "@/lib/marketing";
+import { jobPostingSchema, jsonLd } from "@/lib/schema";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -25,6 +26,20 @@ export const Route = createFileRoute("/careers")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [canonicalLink("/careers")],
+    // Nail technician and Front desk for Google Jobs; Investor is not a job, so it is left out.
+    scripts: WHERE_THIS_CAN_GO_ITEMS.filter((r) => r.title !== "Investor").map((r) =>
+      jsonLd(
+        jobPostingSchema({
+          title: r.title,
+          description: r.description,
+          datePosted: "2026-12-08",
+          howToApply:
+            "To apply, call or text Michael at (469) 377-0984 or email michaelnn1005@gmail.com. Belleva Nails, 2200 W University Dr, Ste 180, Denton, TX 76201.",
+          // the pay range quoted in the Nail technician text (pedicure to design technicians)
+          monthly: r.title === "Nail technician" ? [4000, 9500] : undefined,
+        }),
+      ),
+    ),
   }),
   component: CareersPage,
 });

@@ -8,13 +8,14 @@ import { BOOKING_URL } from "@/lib/designs";
 import { Img } from "@/components/Img";
 import { IMAGES } from "@/lib/images";
 import { canonicalLink, shareMeta } from "@/lib/marketing";
+import { jsonLd, priceListSchema } from "@/lib/schema";
 
 // Section photos: full width on phones/tablet, the 5/12 column on desktop.
 const SECTION_PHOTO_SIZES = "(min-width: 1024px) 480px, 100vw";
 
 const TITLE = "Nail Services & Prices · Belleva Nails, Denton TX";
 const DESCRIPTION =
-  "The Belleva Nails menu with real prices: pedicures, manicures, Gel-X, builder gel and acrylic, a la carte extras, waxing and lashes. Nail salon in Denton, Texas.";
+  "Real prices: CBD pedicures with organic lotion, manicures, Gel-X, builder gel, dip powder, acrylic, waxing and lashes at Belleva Nails in Denton, TX.";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/services")({
       ...shareMeta("services", "/services"),
     ],
     links: [canonicalLink("/services")],
+    scripts: [jsonLd(priceListSchema(priceGroups()))],
   }),
   component: ServicesPage,
 });
@@ -225,9 +227,9 @@ const NAIL_SYSTEMS: {
     ],
   },
   {
-    name: "Dipping",
+    name: "Dip powder",
     descriptor:
-      "Powder, no UV, a hard finish that holds. Plus means the price rises with length and detail.",
+      "Also called SNS. No UV, a hard finish that holds. Plus means the price rises with length and detail.",
     rows: [
       ["Color", "$42+"],
       ["French", "$50+"],
@@ -326,6 +328,31 @@ const LASHES: { label: string; rows: [string, string][] }[] = [
     ],
   },
 ];
+
+/** The menu above, grouped for Google's price list (src/lib/schema.ts). */
+function priceGroups() {
+  const menu = (items: MenuItem[], kind: string): [string, string][] =>
+    items.map((i) => [`${i.title} ${kind}`, i.price]);
+  return [
+    { name: "Pedicures", items: menu(PEDICURES, "pedicure") },
+    { name: "Manicures", items: menu(MANICURES, "manicure") },
+    ...NAIL_SYSTEMS.map((s) => ({
+      name: s.name,
+      items: s.rows.map(([n, p]): [string, string] => [`${s.name} ${n.toLowerCase()}`, p]),
+    })),
+    { name: "A la carte", items: A_LA_CARTE },
+    {
+      name: "Waxing",
+      items: WAXING.flatMap((w) => w.entries.map(([n, p]): [string, string] => [`${n} wax`, p])),
+    },
+    {
+      name: "Lashes",
+      items: LASHES.flatMap((l) =>
+        l.rows.map(([n, p]): [string, string] => [`${l.label} lashes ${n.toLowerCase()}`, p]),
+      ),
+    },
+  ];
+}
 
 function ServicesPage() {
   const [heroPassed, setHeroPassed] = useState(false);
@@ -491,9 +518,13 @@ function ServicesPage() {
               <h2 className="mt-3 font-display text-[32px] font-medium leading-[1.1] text-forest md:text-[48px]">
                 Six ways to sit back.
               </h2>
+              <p className="mt-4 max-w-[460px] text-[15px] leading-[1.6] text-forest/75">
+                Every pedicure finishes with a massage in organic lotion. Our CBD pedicures use
+                lab-tested CBD: scan the QR code on any bottle to read its lab report.
+              </p>
               <Img
                 image={IMAGES["services-pedicures"]}
-                alt="Pedicure basin with water and petals"
+                alt="Pedicure basin with water and petals at Belleva Nails in Denton"
                 sizes={SECTION_PHOTO_SIZES}
                 className="mt-8 block aspect-[3/2] w-full object-cover mb-10 md:mb-12 lg:mb-0"
               />

@@ -9,7 +9,7 @@ import { GOOGLE_PROFILE_URL, SALON_TEL } from "@/lib/designs";
 
 const TITLE = "Contact & Hours · Belleva Nails, Denton TX";
 const DESCRIPTION =
-  "Visit Belleva Nails in Denton, Texas. Book online, call, or send a message.";
+  "Belleva Nails (formerly Grand Nail Spa), 2200 W University Dr, Ste 180, Denton, TX. Open 7 days. Call or text (940) 514-1808, or book online.";
 
 const BOOKING_URL =
   "https://bellevanail.com/booking?utm_source=web&utm_medium=site&utm_campaign=WEB26CT";
@@ -85,7 +85,7 @@ function ContactPage() {
 
       <main>
         {/* OPENING */}
-        <section className="bg-[#FAF8F5] px-6 pb-16 pt-12 md:px-10 lg:px-16 md:pb-20 md:pt-20 lg:pb-28 lg:pt-28">
+        <section className="bg-[#FAF8F5] px-6 pb-16 pt-24 md:px-10 lg:px-16 md:pb-20 md:pt-20 lg:pb-28 lg:pt-28">
           {/* Desktop: intro left, map right. Phone/tablet: map under the intro. */}
           <div className="mx-auto max-w-[1200px] lg:grid lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
             <FadeUpSection>

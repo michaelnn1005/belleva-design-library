@@ -1,6 +1,7 @@
 import { canonicalLink, canonicalUrl } from "@/lib/marketing";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, isValidElement, useEffect, useState } from "react";
+import { jsonLd } from "@/lib/schema";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StickyBottomBar } from "@/components/StickyBottomBar";
@@ -29,9 +30,37 @@ export const Route = createFileRoute("/faq")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [canonicalLink("/faq")],
+    scripts: [jsonLd(faqSchema())],
   }),
   component: FaqPage,
 });
+
+/** Plain text of an answer (answers can hold links and line breaks). */
+function nodeText(node: React.ReactNode): string {
+  if (node == null || typeof node === "boolean") return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(nodeText).join("");
+  if (isValidElement<{ children?: React.ReactNode }>(node)) return nodeText(node.props.children);
+  return "";
+}
+
+/** Every question on the page as schema.org FAQPage, so Google can read the answers directly. */
+function faqSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ_GROUPS.flatMap((g) =>
+      g.items.map((q) => ({
+        "@type": "Question",
+        name: q.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: nodeText(q.answer).replace(/\s+/g, " ").trim(),
+        },
+      })),
+    ),
+  };
+}
 
 function FadeUpSection({
   children,
@@ -57,9 +86,13 @@ function HairlineLabel({ children }: { children: React.ReactNode }) {
       <div className="absolute inset-y-0 left-0 right-0 flex items-center">
         <div className="h-px w-full bg-forest/15" />
       </div>
-      <span className="relative bg-background pr-4 text-[12px] uppercase tracking-[0.14em] text-gold">
+      {/* a real heading for Google and screen readers, drawn exactly like the old label */}
+      <h2
+        className="relative inline bg-background pr-4 text-[12px] uppercase tracking-[0.14em] text-gold"
+        style={{ fontFamily: "inherit", fontWeight: "inherit" }}
+      >
         {children}
-      </span>
+      </h2>
     </div>
   );
 }
@@ -123,6 +156,23 @@ const FAQ_GROUPS: FaqGroup[] = [
           "Book ahead and describe it in the Note, or bring the photo with you. Design work is scheduled with a design technician and with the time built in, so it never gets rushed.",
       },
       {
+        question: "Do you do dip powder nails?",
+        answer: (
+          <>
+            Yes. Dip powder (SNS) sets start at $42: solid color, French, French color tips and
+            ombre. No UV light, and a hard finish that holds. Prices are on the{" "}
+            <Link
+              to="/services"
+              hash="nail-systems"
+              className="text-forest underline underline-offset-4 hover:text-forest/80"
+            >
+              Services menu
+            </Link>
+            .
+          </>
+        ),
+      },
+      {
         question: "How do I keep the same technician every visit?",
         answer:
           "Rebook at the front desk before you leave. Your technician and your usual timing are held: it's the one thing walk-ins can't get.",
@@ -168,7 +218,7 @@ const FAQ_GROUPS: FaqGroup[] = [
       {
         question: "What products do you use?",
         answer:
-          "FarmHouse Fresh for pedicures, a Texas farm skincare brand. Our CBD products carry a QR code on every bottle; scan it and read the lab report yourself.",
+          "FarmHouse Fresh for pedicures, a Texas farm skincare brand, and organic lotion for every massage. Our CBD is lab-tested: every bottle carries a QR code; scan it and read the lab report yourself.",
       },
       {
         question: "Can I see the lab report?",

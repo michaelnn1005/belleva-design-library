@@ -14,9 +14,9 @@ const STD_BOOKING_URL =
 // Text + photo pairs: full width on phones, half the row on tablet, capped on desktop.
 const SPLIT_SIZES = "(min-width: 1280px) 560px, (min-width: 768px) 50vw, 100vw";
 
-const TITLE = "The Belleva Standard · Belleva Nails";
+const TITLE = "The Belleva Standard · Nail Salon in Denton, TX";
 const DESCRIPTION =
-  "What you should expect from a nail salon, and what you get at Belleva Nails in Denton, Texas.";
+  "A 14-day guarantee, hospital-grade tool cleaning, single-use files and lab-tested CBD: what to expect at Belleva Nails, a nail salon in Denton, TX.";
 
 export const Route = createFileRoute("/standard")({
   head: () => ({

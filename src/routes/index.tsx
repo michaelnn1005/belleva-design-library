@@ -182,7 +182,7 @@ function NailsSlideshow() {
 
 const TITLE = "Belleva Nails · Nail Salon in Denton, TX";
 const DESCRIPTION =
-  "Nail salon in Denton, TX: Gel-X, builder gel, acrylic, pedicures, lashes and waxing. Browse real sets made in our salon and book the design you love.";
+  "Nail salon in Denton, TX: Gel-X, builder gel, dip powder, acrylic, CBD pedicures with organic lotion, lashes and waxing. Book the design you love.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -412,7 +412,7 @@ function ServicesSection() {
               Nails
             </h3>
             <p className="mt-2 text-[12px] uppercase tracking-[1.5px] text-muted-foreground">
-              Gel-X · Builder gel · Acrylic · Dipping
+              Gel-X · Builder gel · Acrylic · Dip
             </p>
             <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
               Sets and designs, built to last two to three weeks.

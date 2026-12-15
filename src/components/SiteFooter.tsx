@@ -10,6 +10,8 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-y-10 md:grid-cols-2 md:gap-x-12 lg:grid-cols-4 lg:gap-x-12">
         <div>
           <p className="font-display text-xl tracking-[0.3em] text-forest">BELLEVA</p>
+          {/* the salon's former name; people still search for it */}
+          <p className="mt-2 font-body text-[12px] italic text-forest/60">Formerly Grand Nail Spa</p>
           <div className="mt-6 space-y-2 text-[13px] leading-relaxed text-muted-foreground">
             <a href="https://www.google.com/maps/dir/?api=1&destination=2200%20W%20University%20Dr%2C%20Ste%20180%2C%20Denton%2C%20TX%2076201" target="_blank" rel="noopener noreferrer" className="block transition-colors hover:text-forest">
               2200 W University Dr, Ste 180<br />Denton, TX 76201
@@ -58,6 +60,10 @@ export function SiteFooter() {
             </div>
           </div>
         )}
+      </div>
+      <div className="mx-auto mt-14 flex max-w-[1200px] flex-wrap gap-x-4 gap-y-1 border-t border-[#E5DFD3] pt-6 text-[12px] text-muted-foreground lining-nums">
+        <span>© {new Date().getFullYear()} Belleva Nails</span>
+        <Link to="/privacy" className="transition-colors hover:text-forest">Privacy &amp; SMS Terms</Link>
       </div>
     </footer>
   );

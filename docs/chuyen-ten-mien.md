@@ -10,7 +10,7 @@ Tên miền vẫn mua và gia hạn ở **GoDaddy**. Web mới chạy miễn ph�
 | `/booking` giữ **đúng địa chỉ cũ**, hiện cùng lịch đặt hẹn ABC Salon (`src/routes/booking.tsx`) | Link trên Google, Instagram và thẻ in vẫn đặt lịch được |
 | `www.bellevanail.com` → `bellevanail.com`, bỏ dấu `/` ở cuối địa chỉ, giữ nguyên `utm_…` | Mỗi trang chỉ có một địa chỉ, quảng cáo vẫn được ghi nhận |
 | Mỗi trang có **canonical** trỏ về `https://bellevanail.com/...` | Các bản thử (lovable.app, workers.dev) không giành thứ hạng; chúng còn được gắn `noindex` |
-| `sitemap.xml` và `robots.txt` | Google tìm thấy hết các trang mới ngay |
+| `sitemap.xml` (đủ mọi trang và 47 ảnh mẫu móng) và `robots.txt` | Google tìm thấy hết các trang mới ngay, ảnh mẫu móng lên được Google Hình ảnh. Sau khi thêm trang hoặc đổi ảnh, chạy `cd scripts && bun make-sitemap.ts` |
 | Dữ liệu doanh nghiệp **NailSalon** (tên, địa chỉ, giờ, điện thoại, link đặt lịch) (`src/lib/schema.ts`) | Giúp hiện trong Google Maps và tìm kiếm "nail salon Denton" |
 | Tiêu đề trang có "Nail Salon in Denton, TX" | Web cũ không có tiêu đề trang nào |
 
@@ -22,8 +22,14 @@ Kiểm tra tất cả bằng một lệnh: `cd scripts && bun check-urls.ts <đ�
 2. **Workers & Pages → Create → Import a repository**, chọn GitHub `belleva-design-library`, nhánh `main`.
    Lệnh build: `bun run build`. Lệnh deploy: `npx wrangler deploy`.
 3. **Settings → Variables and Secrets**, tự dán vào (Claude không được tự nhập):
-   `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `RESEND_API_KEY`, `BRIDAL_SHEET_SECRET`.
-4. Mở địa chỉ thử `….workers.dev`, rồi chạy `bun check-urls.ts https://….workers.dev`. Phải ra **All good**.
+   - `RESEND_API_KEY`: khóa trong resend.com → API Keys (gửi email báo có cô dâu mới).
+   - `BRIDAL_SHEET_WEBHOOK`: địa chỉ Web app của Google Apps Script (Deploy → Manage deployments).
+   - `BRIDAL_SHEET_SECRET`: chuỗi bí mật đã đặt trong Apps Script.
+
+   **Không** cần khóa Supabase: từ 8/12/2026 form Bridal gửi thẳng vào email và Google Sheet, không còn phụ thuộc database của Lovable. Chỉ cần email **hoặc** Sheet chạy là form báo gửi thành công.
+4. Mở địa chỉ thử `….workers.dev`, rồi chạy cả hai lệnh dưới đây. Lệnh đầu phải ra **All good**, lệnh sau phải ra **No problems found**. Lệnh sau mở từng trang trên điện thoại, tablet và PC, rồi kiểm tra lỗi script, request hỏng, ảnh hỏng, trang trượt ngang, link hỏng, tiêu đề và mô tả.
+   `cd scripts && bun check-urls.ts https://….workers.dev`
+   `cd scripts && bun prelaunch-check.ts https://….workers.dev`
 5. Thử gửi một form Bridal, kiểm tra email và Google Sheet, rồi xoá dòng thử.
 
 ## Bước 2: Chuyển tên miền (khoảng 10 phút, nên làm tối Chủ nhật hoặc lúc vắng khách)
@@ -49,6 +55,7 @@ Kiểm tra tất cả bằng một lệnh: `cd scripts && bun check-urls.ts <đ�
 | TXT | @ | `google-site-verification=KStIr3iHbXmF8ToCHimISiXRot_3tPrxf7MPLlC_0KU` | **Google Search Console** |
 | TXT | @ | `pinterest-site-verification=2e4094b3f5a8a9a199659f4ab1fe6a50` | Pinterest |
 | TXT | @ | `openai-domain-verification=dv-iwc7WEK4CKTa1HBrAVFEyDjm` | OpenAI |
+| TXT | @ | `apple-domain-verification=g3f2Lkw7g9bwepgo` | Apple (thêm sau 25/11, thấy ngày 8/12/2026) |
 | TXT | _dmarc | `v=DMARC1; p=none;` | Email |
 | CNAME | autodiscover | autodiscover.outlook.com | Outlook tự cài email |
 | CNAME | email | email.secureserver.net | Webmail GoDaddy |
@@ -63,6 +70,7 @@ Mất 2 dòng `google-site-verification` thì Search Console sẽ mất quyền 
 ## Bước 3: Ngay sau khi chuyển (cùng ngày)
 
 1. `cd scripts && bun check-urls.ts https://bellevanail.com`: phải ra **All good**. Lệnh này kiểm tra cả `http://` và `www`.
+   Sau đó chạy `bun prelaunch-check.ts https://bellevanail.com`: phải ra **No problems found**.
 2. Gửi một email tới email tiệm và trả lời ra ngoài, để chắc email vẫn chạy.
 3. **Google Search Console** (search.google.com/search-console):
    - **Sitemaps** → gửi `https://bellevanail.com/sitemap.xml`. Có thể xoá sitemap cũ `wp-sitemap.xml`.
@@ -76,6 +84,13 @@ Mất 2 dòng `google-site-verification` thì Search Console sẽ mất quyền 
 - Search Console → **Pages**: xem có trang nào báo "Not found (404)" không. Có thì báo Claude để thêm chuyển hướng.
 - Thứ hạng thường dao động nhẹ 1–3 tuần rồi ổn định. Đừng đổi địa chỉ trang trong thời gian này.
 - **Giữ hosting WordPress ở GoDaddy ít nhất 30 ngày** để phòng khi cần quay lại. Sau đó chỉ huỷ **gói hosting**, **không** huỷ tên miền và **không** huỷ email Microsoft 365.
+
+## Hủy gói Lovable (sau khi web mới chạy ổn trên bellevanail.com)
+
+- Code nằm trong GitHub `michaelnn1005/belleva-design-library`, hủy Lovable không mất gì.
+- Chỉ hủy **gói trả phí** (Billing). **Không xóa project** và không xóa tài khoản: giữ bản miễn phí để xem lại khi cần.
+- Form Bridal không còn cần database của Lovable (email + Google Sheet là đủ).
+- Sau đó sửa web bằng Claude → push GitHub → Cloudflare tự cập nhật sau 1–2 phút.
 
 ## Nếu cần quay lại web cũ
 

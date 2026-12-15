@@ -140,7 +140,7 @@ function BridalAccordionItem({
 }
 
 const CONSENT_TEXT =
-  "Yes, text me about my bridal appointments at Belleva Nails. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out.";
+  "Yes, text me about my bridal appointments at Belleva Nails. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help.";
 
 function BridalJoinForm() {
   const submitLead = useServerFn(submitBridalLead);
@@ -346,7 +346,12 @@ function BridalJoinForm() {
           className="mt-[3px] h-4 w-4 shrink-0 accent-[#2F4A3E]"
           required
         />
-        <span className="text-[13px] leading-[1.6] text-forest/80">{CONSENT_TEXT}</span>
+        <span className="text-[13px] leading-[1.6] text-forest/80">
+          {CONSENT_TEXT}{" "}
+          <a href="/privacy#sms" target="_blank" className="underline decoration-gold underline-offset-4">
+            SMS Terms &amp; Privacy
+          </a>
+        </span>
       </label>
 
       {error && (

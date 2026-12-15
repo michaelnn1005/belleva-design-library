@@ -11,6 +11,7 @@ const CANONICAL_HOST = "bellevanail.com";
 export const OLD_PAGES: Record<string, string> = {
   "/about": "/standard",
   "/visit": "/contact",
+  "/about/visit": "/contact", // seen in Search Console, Dec 2026
   "/blog": "/",
   "/home": "/",
   "/apply": "/careers",
@@ -29,6 +30,17 @@ export const OLD_PAGES: Record<string, string> = {
   "/wp-sitemap-posts-page-1.xml": "/sitemap.xml",
   "/sitemap_index.xml": "/sitemap.xml",
 };
+
+/**
+ * Old blog posts (30 of them, all already 404 on the old site in Dec 2026) → the page that now
+ * covers the same topic. First match wins; posts off the salon's topics go to the home page.
+ */
+const OLD_POST_TOPICS: [RegExp, string][] = [
+  [/wedding|bridal/i, "/bridal"],
+  [/nail-tech-job|careers?|hiring/i, "/careers"],
+  [/dip-powder|nail-fungus/i, "/faq"],
+  [/cbd|lotion|gel-x|builder|pedicure|manicure|nail-care|nail-art|lash|opi-nail|nail-salon/i, "/services"],
+];
 
 /** Hosts that are copies of the site (tests, Lovable). Google is told not to list them. */
 const isCopyHost = (host: string) =>
@@ -59,8 +71,8 @@ export function redirectFor(url: URL): string | null {
     path = mapped;
     changed = true;
   } else if (/^\/(blog|category|tag|author)\//i.test(path)) {
-    // old blog posts no longer exist; send readers home rather than to an error page
-    path = "/";
+    // old blog posts no longer exist; send each reader to the page on the same topic
+    path = OLD_POST_TOPICS.find(([re]) => re.test(path))?.[1] ?? "/";
     changed = true;
   }
 
