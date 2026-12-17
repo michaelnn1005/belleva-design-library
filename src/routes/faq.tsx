@@ -16,7 +16,7 @@ const FAQ_BOOKING_URL =
 
 const TITLE = "FAQ · Belleva Nails, Denton TX";
 const DESCRIPTION =
-  "Answers about booking, walk-ins, cancellations, bridal, gift cards, and the Belleva Standard guarantee.";
+  "Answers about booking, walk-ins, cancellations, bridal, gift cards, rewards, and the Belleva Standard guarantee.";
 
 export const Route = createFileRoute("/faq")({
   head: () => ({
@@ -253,16 +253,7 @@ const FAQ_GROUPS: FaqGroup[] = [
     items: [
       {
         question: "Do you sell gift cards?",
-        answer: (
-          <>
-            Yes, at the front desk, or{" "}
-            <a href={SALON_TEL} className="text-forest underline underline-offset-4 hover:text-forest/80">
-              by phone
-            </a>
-            . Phone orders are paid by Zelle; pick the card up at the salon or we&apos;ll text
-            you a photo of it, whichever you prefer.
-          </>
-        ),
+        answer: "Yes, at the front desk. Gift cards are sold in the salon only, any time we're open.",
       },
     ],
   },
@@ -272,7 +263,12 @@ const FAQ_GROUPS: FaqGroup[] = [
       {
         question: "Do you serve drinks?",
         answer:
-          "Yes, and they're on us. Vietnamese coffee (iced or hot) is the one we're known for. There's also iced tea, sodas, juice, still or sparkling water, and a mimosa or champagne if you're 21+. Just ask at check-in.",
+          "Yes, and they're on us. Vietnamese coffee (iced or hot) is the one we're known for. There's also soft drinks, orange juice and water, plus champagne, a mimosa, or red or white wine if you're 21+. Just ask at check-in.",
+      },
+      {
+        question: "Do you have a rewards program?",
+        answer:
+          "Yes. Check in on the iPad at the front desk every visit and you earn points toward rewards. Your first visit comes with a welcome offer, and if you come back within 40 days, there's a gift waiting for you.",
       },
     ],
   },

@@ -265,11 +265,7 @@ function ContactPage() {
                     Gift cards
                   </p>
                   <p className="mt-3 font-sans text-[15px] leading-[1.65] text-[#2F4A3E]/85">
-                    At the front desk or{" "}
-                    <a href={SALON_TEL} className="underline decoration-forest/40 underline-offset-4 transition-colors hover:decoration-forest">
-                      by phone
-                    </a>
-                    . We can hand it to you here or text you a photo of the card.
+                    Sold at the front desk only, any time we&apos;re open.
                   </p>
                 </div>
               </div>

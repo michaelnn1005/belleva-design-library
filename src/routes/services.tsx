@@ -660,8 +660,8 @@ function ServicesPage() {
                   </p>
                   <p className="mt-2 font-sans text-[16px] leading-[1.6] text-cream/85 lg:mt-3 lg:text-[18px] lg:leading-[1.65] lg:text-cream/90">
                     CBD services are 18+ and not recommended during pregnancy or breastfeeding. Tell
-                    your tech about any allergies. Every batch is lab-tested; reports at the front
-                    desk and on bellevanail.com.
+                    your tech about any allergies. Every batch is lab-tested: scan the QR code on
+                    the bottle to read its report.
                   </p>
                 </div>
               </div>

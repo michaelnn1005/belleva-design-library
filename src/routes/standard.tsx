@@ -221,7 +221,7 @@ const ASKS = [
 /* ---------- Visit ---------- */
 
 const STEPS = [
-  { n: "01", title: "Check-in", text: "We’ve read your Note before you sit down. Coffee, tea or something bubbly is on us." },
+  { n: "01", title: "Check-in", text: "Check in on the iPad at the desk. We’ve read your Note, and your drink is on us." },
   { n: "02", title: "Tell us", text: "What you want, what you don’t. The more we know, the better it goes." },
   { n: "03", title: "The match", text: "Your tech is the one whose strengths fit your request." },
   { n: "04", title: "Your say", text: "Drop a card in the box at the desk. Each month we draw a few and send a small gift." },
