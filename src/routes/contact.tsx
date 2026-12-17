@@ -207,7 +207,7 @@ function ContactPage() {
                     </div>
                   </div>
                   <p className="mt-5 font-sans text-[13px] leading-[1.6] text-[#2F4A3E]/70">
-                    Central Time. Holiday hours are posted on{" "}
+                    Central Time. Open on holidays, closing early around 3:30 PM. Exact times are on{" "}
                     <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="underline decoration-forest/40 underline-offset-4 transition-colors hover:decoration-forest">
                       Google
                     </a>
