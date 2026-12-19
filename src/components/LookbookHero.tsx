@@ -3,6 +3,7 @@ import { Img } from "@/components/Img";
 import { BOOKING_URL } from "@/lib/designs";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
 import { NAIL_SETS, cropStyle, type NailSet } from "@/lib/nail-sets";
+import { ReviewTally } from "@/components/ReviewTally";
 
 // Desktop (lg+) home hero: copy on the left, three columns of real sets drifting
 // slowly in opposite directions on the right. Phones and tablets keep the photo hero.
@@ -130,6 +131,7 @@ export function LookbookHero({ onExplore }: { onExplore: () => void }) {
             <span aria-hidden="true" className="hero-live-dot" />
             Real sets, all done by our own techs
           </p>
+          <ReviewTally tone="light" delay={1300} className="mt-8" />
         </div>
 
         <div className="lookbook-cols grid h-full grid-cols-3 grid-rows-[minmax(0,1fr)] gap-[18px]">

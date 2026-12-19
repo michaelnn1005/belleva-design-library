@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { ReviewTally } from "@/components/ReviewTally";
 import { Img } from "@/components/Img";
 import { BOOKING_URL } from "@/lib/designs";
 import { cropStyle, setByKey } from "@/lib/nail-sets";
@@ -115,7 +116,7 @@ export function PhoneLookbook({ onExplore }: { onExplore: () => void }) {
           {HERO_SETS.map((set, i) => (
             <figure key={set.key} className="m-0 shrink-0 snap-start">
               <div
-                className="h-[max(220px,min(92vw,calc(100svh-440px),520px))] overflow-hidden rounded-[10px] bg-black/20 shadow-[0_24px_40px_-24px_rgba(0,0,0,0.7)]"
+                className="h-[max(220px,min(92vw,calc(100svh-525px),520px))] overflow-hidden rounded-[10px] bg-black/20 shadow-[0_24px_40px_-24px_rgba(0,0,0,0.7)]"
                 style={{ aspectRatio: `${set.image.width} / ${set.image.height}` }}
               >
                 <Img
@@ -176,6 +177,7 @@ export function PhoneLookbook({ onExplore }: { onExplore: () => void }) {
             Explore
           </button>
         </div>
+        <ReviewTally tone="dark" delay={500} className="mt-6" />
       </div>
     </div>
   );
