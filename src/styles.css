@@ -311,6 +311,22 @@
 }
 
 
+/* RealRibbon: the row of sets drifts slowly to the right on its own (pauses on hover). */
+.real-row {
+  animation: real-row-drift 90s linear infinite;
+  will-change: transform;
+}
+.real-row:hover {
+  animation-play-state: paused;
+}
+@keyframes real-row-drift {
+  from { transform: translateX(-33.3333%); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .real-row { animation: none; }
+}
+
 /* RealRibbon: each word sits behind an invisible line and rises out of it (room kept for descenders). */
 .real-mask {
   display: inline-block;

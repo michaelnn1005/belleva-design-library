@@ -13,7 +13,8 @@ import { CLOSING_SETS, DIRECTIONS } from "@/components/home/RevealCta";
 // is more to see, so it stays smooth on any phone:
 //   PhoneLookbook  – the hero: a swipeable strip of real sets (desktop: drifting columns)
 //   PhoneBridal    – the four bridal steps as swipe cards (desktop: the turning album)
-//   PhoneClosing   – a real-set photo and the booking copy (desktop: the growing photo)
+//   PhoneClosing   – an invitation card: a real set in an arched frame, then the booking
+//                    copy, centred (desktop: the growing photo)
 
 /**
  * A horizontal snap strip. Tracks which card is at the left edge, can jump to a card,
@@ -292,89 +293,117 @@ export function PhoneClosing() {
   const rise = `transition-all duration-700 ease-out ${visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`;
   const after = (ms: number) => ({ transitionDelay: `${ms}ms` });
 
+  // An invitation card: a real set framed in an arched window (gold hairline arch set just
+  // off it), a small gold ornament, then the booking copy, all centred on the forest green.
+  // Each photo eases in slightly zoomed and settles while it is shown.
   return (
     <section
       aria-label="Book your next set"
-      className="bg-forest px-6 pb-24 md:px-10 md:pb-24 lg:hidden"
+      className="relative -mt-px overflow-hidden bg-forest px-6 pb-24 pt-4 md:px-10 md:pb-28 lg:hidden"
     >
       <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-[2%] h-[62%]"
+        style={{
+          background:
+            "radial-gradient(closest-side, rgb(201 168 100 / 0.14), transparent)",
+        }}
+      />
+      <div
         ref={ref}
-        className="mx-auto max-w-[420px] md:grid md:max-w-[880px] md:grid-cols-2 md:items-center md:gap-10"
+        className="relative mx-auto flex max-w-[420px] flex-col items-center text-center md:max-w-[560px]"
       >
         <div className={rise} style={after(0)}>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] shadow-[0_40px_70px_-36px_rgba(0,0,0,0.75)]">
-            {CLOSING_SETS.map((set, i) => (
-              <div
-                key={set.key}
-                className="absolute inset-0 overflow-hidden transition-opacity duration-[1200ms] ease-out"
-                style={{ opacity: i === shown ? 1 : 0 }}
-              >
-                <Img
-                  image={set.image}
-                  alt={i === shown ? `${set.name} nail set by Belleva Nails` : ""}
-                  decorative={i !== shown}
-                  sizes="(min-width: 1024px) 1px, (min-width: 768px) 420px, 100vw"
-                  skipOnDesktop
-                  className="h-full w-full object-cover"
-                  style={cropStyle(set.crop)}
-                />
-              </div>
-            ))}
+          <div className="relative mx-auto w-[min(64vw,260px)] md:w-[300px]">
+            {/* the gold arch, offset down and to the right like a second frame */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 translate-x-[10px] translate-y-[10px] rounded-t-full border border-gold-light/55"
+            />
+            <div className="relative aspect-[3/4] overflow-hidden rounded-t-full bg-black/20 shadow-[0_40px_70px_-36px_rgba(0,0,0,0.8)]">
+              {CLOSING_SETS.map((set, i) => (
+                <div
+                  key={set.key}
+                  className="absolute inset-0 overflow-hidden"
+                  style={{
+                    opacity: i === shown ? 1 : 0,
+                    transform: i === shown ? "scale(1)" : "scale(1.08)",
+                    transition:
+                      "opacity 1200ms ease-out, transform 4200ms cubic-bezier(0.2, 0.7, 0.1, 1)",
+                  }}
+                >
+                  <Img
+                    image={set.image}
+                    alt={i === shown ? `${set.name} nail set by Belleva Nails` : ""}
+                    decorative={i !== shown}
+                    sizes="(min-width: 1024px) 1px, (min-width: 768px) 300px, 64vw"
+                    skipOnDesktop
+                    className="h-full w-full object-cover"
+                    style={cropStyle(set.crop)}
+                  />
+                </div>
+              ))}
+            </div>
           </div>
-          <p className="mt-3 flex items-center gap-3 text-[10px] uppercase tracking-[0.2em] text-cream/70">
-            <span className="h-px w-6 bg-gold-light" />
-            <span key={shown} className="reveal-caption">
-              {CLOSING_SETS[shown]!.name} · a real Belleva set
+          <p className="mt-6 text-[10px] uppercase tracking-[0.28em] text-gold-light">
+            <span key={shown} className="reveal-caption inline-block">
+              {CLOSING_SETS[shown]!.name}
             </span>
           </p>
         </div>
 
-        <div className="mt-10 text-cream md:mt-0">
-          <p
-            style={after(150)}
-            className={`text-[10px] uppercase tracking-[0.3em] text-gold-light ${rise}`}
-          >
-            Belleva Nails · Denton
-          </p>
-          <h2
-            style={after(250)}
-            className={`mt-4 font-display text-[44px] font-normal leading-[1.04] md:text-[52px] ${rise}`}
-          >
-            Your next set
-            <br />
-            <i className="text-gold-light">starts here.</i>
-          </h2>
-          <p style={after(350)} className={`mt-5 text-[15px] leading-[1.7] text-cream/80 ${rise}`}>
-            2200 W University Dr, Ste 180, Denton, TX.
-            <br />
-            Next to Dutch Bros.
-          </p>
-          <div style={after(450)} className={`mt-8 flex flex-col gap-3 ${rise}`}>
-            <a
-              href={BOOKING_URL}
-              className="inline-flex min-h-[50px] items-center justify-center rounded-full bg-cream px-8 text-[13px] uppercase tracking-[0.12em] text-forest active:bg-white"
-            >
-              Book an appointment
-            </a>
-            <a
-              href={DIRECTIONS}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[50px] items-center justify-center rounded-full border border-cream/50 px-8 text-[13px] uppercase tracking-[0.12em] text-cream active:bg-cream/10"
-            >
-              Get directions
-            </a>
-          </div>
-          <p style={after(550)} className={`mt-6 text-[13px] text-cream/65 ${rise}`}>
-            Questions? Text{" "}
-            <a
-              href="sms:+19405141808"
-              className="whitespace-nowrap text-cream underline decoration-gold-light underline-offset-4"
-            >
-              (940) 514-1808
-            </a>
-          </p>
+        {/* gold ornament: hairline, diamond, hairline */}
+        <div
+          aria-hidden="true"
+          style={after(150)}
+          className={`mt-9 flex items-center gap-3 text-gold-light ${rise}`}
+        >
+          <span className="h-px w-12 bg-gradient-to-r from-transparent to-gold-light/70" />
+          <span className="h-[7px] w-[7px] rotate-45 border border-gold-light" />
+          <span className="h-px w-12 bg-gradient-to-l from-transparent to-gold-light/70" />
         </div>
+
+        <h2
+          style={after(250)}
+          className={`mt-7 font-display text-[44px] font-normal leading-[1.04] text-cream md:text-[56px] ${rise}`}
+        >
+          Your next set
+          <br />
+          <i className="text-gold-light">starts here.</i>
+        </h2>
+        <p
+          style={after(350)}
+          className={`mt-6 text-[11px] uppercase leading-[2] tracking-[0.22em] text-cream/70 ${rise}`}
+        >
+          2200 W University Dr, Ste 180
+          <br />
+          Denton, Texas · Next to Dutch Bros.
+        </p>
+        <div style={after(450)} className={`mt-9 flex w-full flex-col items-center gap-5 ${rise}`}>
+          <a
+            href={BOOKING_URL}
+            className="inline-flex min-h-[52px] w-full max-w-[320px] items-center justify-center rounded-full bg-cream px-8 text-[13px] uppercase tracking-[0.14em] text-forest active:bg-white"
+          >
+            Book an appointment
+          </a>
+          <a
+            href={DIRECTIONS}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center text-[12px] uppercase tracking-[0.18em] text-cream underline decoration-gold-light/70 decoration-1 underline-offset-[6px]"
+          >
+            Get directions <span className="ml-2 text-gold-light">→</span>
+          </a>
+        </div>
+        <p style={after(550)} className={`mt-5 text-[13px] text-cream/60 ${rise}`}>
+          Questions? Text{" "}
+          <a
+            href="sms:+19405141808"
+            className="whitespace-nowrap text-cream underline decoration-gold-light underline-offset-4"
+          >
+            (940) 514-1808
+          </a>
+        </p>
       </div>
     </section>
   );

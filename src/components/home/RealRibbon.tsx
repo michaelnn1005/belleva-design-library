@@ -11,7 +11,8 @@ import { cropStyle, setByKey, variantUrl } from "@/lib/nail-sets";
 //     a flourish under "real";
 //   - "real" carries real nail photos drifting inside its letters, grey until the ink
 //     reaches it, then a gold glint sweeps across and the gold full stop appears;
-//   - a row of sets slides the other way underneath (text and photos never overlap);
+//   - a row of sets slides the other way underneath (text and photos never overlap), and
+//     keeps drifting slowly on its own even when the visitor stops scrolling;
 //   - a gold rule draws along the caption line.
 
 const WORDS = ["Every", "set", "here", "is"];
@@ -173,26 +174,37 @@ export function RealRibbon() {
           </svg>
         </p>
 
-        <div ref={strip} className="mt-[7vh] flex gap-7 will-change-transform">
-          {ROW.map((set) => (
-            <figure key={set.key} className="m-0 shrink-0">
-              <div
-                className="h-[clamp(260px,40vh,380px)] overflow-hidden rounded-[12px] shadow-[0_30px_50px_-34px_rgba(0,0,0,0.6)]"
-                style={{ aspectRatio: `${set.image.width} / ${set.image.height}` }}
-              >
-                <Img
-                  image={set.image}
-                  alt={`${set.name} nail set by Belleva Nails`}
-                  sizes="(min-width: 1024px) 300px, 1px"
-                  className="h-full w-full object-cover"
-                  style={cropStyle(set.crop)}
-                />
-              </div>
-              <figcaption className="mt-3 text-[11px] uppercase tracking-[0.18em] text-forest">
-                {set.name}
-              </figcaption>
-            </figure>
-          ))}
+        {/* the outer layer follows the scroll; inside it the row also drifts slowly on its own
+            (three copies, looping by one copy, so it never runs out on wide screens) */}
+        <div ref={strip} className="mt-[7vh] will-change-transform">
+          <div className="real-row flex w-max">
+            {[0, 1, 2].flatMap((copy) =>
+              ROW.map((set) => (
+                <figure
+                  key={`${copy}-${set.key}`}
+                  aria-hidden={copy > 0 || undefined}
+                  className="m-0 shrink-0 pr-7"
+                >
+                  <div
+                    className="h-[clamp(260px,40vh,380px)] overflow-hidden rounded-[12px] shadow-[0_30px_50px_-34px_rgba(0,0,0,0.6)]"
+                    style={{ aspectRatio: `${set.image.width} / ${set.image.height}` }}
+                  >
+                    <Img
+                      image={set.image}
+                      alt={copy ? "" : `${set.name} nail set by Belleva Nails`}
+                      decorative={copy > 0}
+                      sizes="(min-width: 1024px) 300px, 1px"
+                      className="h-full w-full object-cover"
+                      style={cropStyle(set.crop)}
+                    />
+                  </div>
+                  <figcaption className="mt-3 text-[11px] uppercase tracking-[0.18em] text-forest">
+                    {set.name}
+                  </figcaption>
+                </figure>
+              )),
+            )}
+          </div>
         </div>
 
         <div className="absolute inset-x-16 bottom-[5.5vh] flex justify-between pt-4 text-[11.5px] uppercase tracking-[0.2em] text-muted-foreground">
