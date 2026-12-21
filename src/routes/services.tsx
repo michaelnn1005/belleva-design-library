@@ -9,6 +9,8 @@ import { Img } from "@/components/Img";
 import { IMAGES } from "@/lib/images";
 import { canonicalLink, shareMeta } from "@/lib/marketing";
 import { jsonLd, priceListSchema } from "@/lib/schema";
+import { GOOGLE_PROFILE_URL } from "@/lib/designs";
+import { REVIEW_TALLY, TOPIC_QUOTES } from "@/lib/reviews";
 
 // Section photos: full width on phones/tablet, the 5/12 column on desktop.
 const SECTION_PHOTO_SIZES = "(min-width: 1024px) 480px, 100vw";
@@ -479,6 +481,56 @@ function ServicesPage() {
                   </div>
                 ))}
               </div>
+            </FadeUpSection>
+          </div>
+        </section>
+
+        {/* IN THEIR WORDS: Google reviews about Gel-X, designs and how clean the salon is */}
+        <section
+          aria-label="What clients say"
+          className="bg-background px-6 py-16 md:px-10 lg:px-16 md:py-20 lg:py-28"
+        >
+          <div className="mx-auto max-w-[1200px]">
+            <FadeUpSection>
+              <p className="text-[11px] uppercase tracking-[0.14em] text-gold">From our clients</p>
+              <h2 className="mt-3 font-display text-[32px] font-medium leading-[1.1] text-forest md:text-[48px]">
+                In their words.
+              </h2>
+            </FadeUpSection>
+            <FadeUpSection className="mt-10 grid grid-cols-1 gap-12 md:mt-14 md:grid-cols-3 md:gap-8 lg:gap-12">
+              {TOPIC_QUOTES.map((group) => (
+                <div key={group.topic} className="border-t border-forest/15 pt-6">
+                  <p className="text-[11px] uppercase tracking-[0.14em] text-gold">
+                    {group.topic}
+                  </p>
+                  <div className="mt-5 flex flex-col gap-9">
+                    {group.quotes.map((q) => (
+                      <figure key={q.name} className="m-0">
+                        <blockquote className="font-display text-[21px] italic leading-[1.4] text-forest md:text-[22px]">
+                          “{q.text}”
+                        </blockquote>
+                        <figcaption className="mt-3 text-[11px] uppercase tracking-[0.14em] text-forest/60">
+                          <span className="text-gold" aria-hidden="true">
+                            ★★★★★
+                          </span>{" "}
+                          {q.name} · Google review
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </FadeUpSection>
+            <FadeUpSection className="mt-12">
+              <a
+                href={GOOGLE_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[14px] text-forest underline decoration-gold-light decoration-1 underline-offset-4 lining-nums"
+              >
+                Read all {REVIEW_TALLY.total.toLocaleString("en-US")} reviews on Google{" "}
+                <span className="text-gold">→</span>
+              </a>
             </FadeUpSection>
           </div>
         </section>

@@ -225,6 +225,18 @@ const CLIENT_QUOTES: { name: string; text: string }[] = [
     name: "Saraiyah E.",
     text: "She made sure everything was good for me on every step of the process and was very gentle on my natural nails.",
   },
+  {
+    name: "Angelina K.",
+    text: "Copied my reference pic exactly! Took his time on application and overall wonderful. My last gel x set from here lasted almost 2 months.",
+  },
+  {
+    name: "Cheyenne K.",
+    text: "No matter what design I bring him—or even if I just give him a general idea—he always exceeds my expectations.",
+  },
+  {
+    name: "Miranda H.",
+    text: "Bright, clean salon with a really friendly staff.",
+  },
 ];
 
 function Placeholder({
