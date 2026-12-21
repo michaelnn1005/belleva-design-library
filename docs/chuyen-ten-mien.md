@@ -64,6 +64,8 @@ Kiểm tra tất cả bằng một lệnh: `cd scripts && bun check-urls.ts <đ�
 | CNAME | msoid | clientconfig.microsoftonline-p.net | Microsoft 365 |
 | SRV | _sip._tls | 100 1 443 sipdir.online.lync.com | Microsoft 365 |
 | SRV | _sipfederationtls._tcp | 100 1 5061 sipfed.online.lync.com | Microsoft 365 |
+| CNAME | k2._domainkey | dkim2.mcsv.net | Mailchimp (thấy ngày 21/12/2026) |
+| CNAME | k3._domainkey | dkim3.mcsv.net | Mailchimp (thấy ngày 21/12/2026) |
 
 Mất 2 dòng `google-site-verification` thì Search Console sẽ mất quyền quản lý web. Mất các dòng MX thì email ngừng nhận.
 

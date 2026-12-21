@@ -9,11 +9,10 @@ export const GA4_ID = "G-PN0KN8NHXX";
 export const META_PIXEL_ID = "4695550164054627";
 
 /**
- * Where share images are served from. Facebook, iMessage etc. need full URLs, and the images
- * only exist on the new site, so this stays on the Lovable address until bellevanail.com
- * points at the new site (cutover checklist: docs/chuyen-ten-mien.md), then becomes CANONICAL_ORIGIN.
+ * Where share images are served from. Facebook, iMessage etc. need full URLs.
+ * bellevanail.com has pointed at this site since 2026-12-21 (docs/chuyen-ten-mien.md).
  */
-export const SITE_URL = "https://belleva-design-library.lovable.app";
+export const SITE_URL = "https://bellevanail.com";
 
 /**
  * The salon's real address. Every page tells Google this is the one true URL
