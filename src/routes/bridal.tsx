@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useRef, useState } from "react";
 import { submitBridalLead } from "@/lib/bridal.functions";
+import { isTextablePhone, todayInDenton } from "@/lib/bridal-checks";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StickyBottomBar } from "@/components/StickyBottomBar";
@@ -149,7 +150,10 @@ function BridalJoinForm() {
   const [consent, setConsent] = useState(false);
   // Coming from the home page's "Save my date": fill in the wedding date they picked.
   const dateInput = useRef<HTMLInputElement>(null);
+  // Set in the browser, so a cached page never carries an old "today".
+  const [today, setToday] = useState<string>();
   useEffect(() => {
+    setToday(todayInDenton());
     const d = new URLSearchParams(window.location.search).get("date");
     if (d && /^\d{4}-\d{2}-\d{2}$/.test(d) && dateInput.current) dateInput.current.value = d;
   }, []);
@@ -161,6 +165,21 @@ function BridalJoinForm() {
     const partyRaw = String(fd.get("partySize") ?? "").trim();
     if (!consent) {
       setError("Please check the box so we can text you about your appointments.");
+      return;
+    }
+    if (!isTextablePhone(String(fd.get("phone") ?? ""))) {
+      setError("Please enter a phone number we can text, with the area code.");
+      return;
+    }
+    // Some phones let you pick a date before the input's minimum, so check here too.
+    const now = todayInDenton();
+    if (String(fd.get("weddingDate") ?? "") < now) {
+      setError("That wedding date has already passed. Please check the date.");
+      return;
+    }
+    const visit = String(fd.get("visitDate") ?? "");
+    if (visit && visit < now) {
+      setError("The day you'd like to come in has already passed. Please check the date.");
       return;
     }
     setStatus("submitting");
@@ -255,6 +274,7 @@ function BridalJoinForm() {
             id="bridal-date"
             name="weddingDate"
             type="date"
+            min={today}
             required
             className={inputClass}
           />
@@ -266,7 +286,13 @@ function BridalJoinForm() {
           >
             When would you like to come in?
           </label>
-          <input id="bridal-visit" name="visitDate" type="date" className={inputClass} />
+          <input
+            id="bridal-visit"
+            name="visitDate"
+            type="date"
+            min={today}
+            className={inputClass}
+          />
           <p className="mt-1.5 text-[12px] leading-[1.5] text-muted-foreground">
             For your trial – ideally 2 to 4 weeks before the wedding.
           </p>

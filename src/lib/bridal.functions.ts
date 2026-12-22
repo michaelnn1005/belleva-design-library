@@ -2,10 +2,15 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { isTextablePhone } from "@/lib/bridal-checks";
 
 const bridalLeadSchema = z.object({
   firstName: z.string().trim().min(1, "Please tell us your first name.").max(100),
-  phone: z.string().trim().min(7, "Please enter a phone number we can text.").max(40),
+  phone: z
+    .string()
+    .trim()
+    .max(40)
+    .refine(isTextablePhone, "Please enter a phone number we can text."),
   weddingDate: z
     .string()
     .trim()
@@ -203,9 +208,12 @@ async function notifySalon(lead: BridalLeadInput): Promise<number> {
         }),
         redirect: "follow",
         signal: AbortSignal.timeout(6000),
-      }).then((r) => {
-        if (!r.ok) console.error("bridal sheet failed:", r.status);
-        return r.ok;
+      }).then(async (r) => {
+        // Apps Script answers 200 even when it refuses ("forbidden") or crashes (an HTML page),
+        // so only its own "ok" means the row was added
+        const added = r.ok && (await r.text()).trim() === "ok";
+        if (!added) console.error("bridal sheet failed:", r.status);
+        return added;
       }),
     );
   }
