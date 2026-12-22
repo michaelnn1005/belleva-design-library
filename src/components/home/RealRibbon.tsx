@@ -228,23 +228,117 @@ export function RealRibbon() {
 
 // Phones and tablets: the same band without the pinned scroll. The sentence is set as on
 // desktop ("real" filled with a real set, gold full stop), and the row of sets drifts on its own.
+// Phones and tablets: the same "real" as desktop, run by time instead of scroll. When the
+// band comes into view the word rises, turns from grey to colour, a gold glint sweeps across
+// and the full stop appears; the sets inside the letters then keep drifting slowly, with a
+// gentle zoom, for as long as the band is on screen (and the glint returns every few seconds).
+const PHONE_K = 0.43; // phone "real" is ~0.43 of the desktop size
+const P_TILE_W = TILE_W * PHONE_K;
+const P_TILE_H = TILE_H * PHONE_K;
+const P_LOOP = INSIDE.length * P_TILE_W;
+const P_INSIDE = [...INSIDE, ...INSIDE]; // twice over, so the drift loops seamlessly
+
+function usePhoneReal() {
+  const word = useRef<HTMLSpanElement>(null);
+  const dot = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const el = word.current;
+    const d = dot.current;
+    if (!el || !d) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // start: grey, sunk below its line, no dot
+    let start = 0; // time the band first came into view
+    let shown = false;
+    let raf = 0;
+    let last = 0;
+    let drift = 0;
+
+    const paint = (now: number) => {
+      const t = (now - start) / 1000;
+      const rise = reduced ? 1 : ease(clamp(t / 0.8));
+      const colour = reduced ? 1 : ease(clamp((t - 0.6) / 1.0));
+      const fd = reduced ? 1 : ease(clamp((t - 1.5) / 0.4));
+      // glint: first pass after the colour arrives, then every 8 s
+      const g = t < 1.4 ? 0 : ((t - 1.4) % 8) / 1.2;
+      const glint = g <= 1 ? g : 1;
+      if (!reduced && last) drift = (drift + ((now - last) / 1000) * 16) % P_LOOP;
+      last = now;
+      const zoom = 1 + 0.06 * Math.sin(t / 3);
+
+      el.style.transform = `translateY(${((1 - rise) * 1.15).toFixed(3)}em)`;
+      el.style.filter = `saturate(${colour.toFixed(3)}) brightness(${(1.06 - colour * 0.06).toFixed(3)})`;
+      el.style.backgroundPosition =
+        `0 0,${(115 - glint * 130).toFixed(1)}% 0,` +
+        P_INSIDE.map((_, i) => `${Math.round(i * P_TILE_W * zoom - drift)}px ${Math.round(-42 * zoom)}px`).join(",");
+      el.style.backgroundSize =
+        "100% 100%,300% 100%," +
+        P_INSIDE.map(() => `${Math.round(P_TILE_W * zoom)}px ${Math.round(P_TILE_H * zoom)}px`).join(",");
+      d.style.opacity = fd.toFixed(3);
+      d.style.transform = `scale(${(0.4 + fd * 0.6).toFixed(3)})`;
+    };
+
+    const loop = (now: number) => {
+      paint(now);
+      raf = requestAnimationFrame(loop);
+    };
+
+    start = performance.now();
+    paint(start); // the "before" state: sunk, grey, no dot (reduced motion: the final state)
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e?.isIntersecting) {
+          if (!shown) {
+            shown = true;
+            start = performance.now();
+          }
+          last = 0;
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(loop);
+        } else {
+          cancelAnimationFrame(raf);
+        }
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(el.closest("section")!);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return { word, dot };
+}
+
 export function PhoneRealRibbon() {
+  const { word, dot } = usePhoneReal();
+
   return (
     <section aria-label="Every set here is real" className="overflow-hidden bg-cream py-20 md:py-24 lg:hidden">
       <p className="px-6 font-display text-[56px] font-normal leading-[1.02] tracking-[-0.015em] text-forest md:px-10 md:text-[88px]">
         Every set here is{" "}
-        <span
-          className="real-photo"
-          style={{
-            backgroundImage: `linear-gradient(rgb(29 49 39 / .12), rgb(29 49 39 / .12)), url(${variantUrl(INSIDE[1]!.image)})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center 40%",
-            filter: "none",
-          }}
-        >
-          real
+        {/* the soft shadow sits on the mask, so it follows the letters (not the word's box) */}
+        <span className="real-mask" style={{ filter: "drop-shadow(0 2px 1.5px rgb(29 49 39 / 0.28))" }}>
+          <span
+            ref={word}
+            className="real-photo"
+            style={{
+              backgroundImage: [
+                "linear-gradient(rgb(29 49 39 / .1), rgb(29 49 39 / .1))",
+                SHINE,
+                ...P_INSIDE.map((s) => `url(${variantUrl(s.image, 400)})`),
+              ].join(","),
+              transform: "translateY(1.15em)",
+            }}
+          >
+            real
+          </span>
         </span>
-        <span className="text-gold">.</span>
+        <span ref={dot} className="real-dot">
+          .
+        </span>
       </p>
 
       <div className="mt-10">
