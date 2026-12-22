@@ -9,7 +9,7 @@ export function SiteFooter() {
     <footer className="border-t border-[#E5DFD3] bg-background px-6 pb-28 pt-20 md:px-10 md:pb-12 lg:px-16">
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-y-10 md:grid-cols-2 md:gap-x-12 lg:grid-cols-4 lg:gap-x-12">
         <div>
-          <p className="font-display text-xl tracking-[0.3em] text-forest">BELLEVA</p>
+          <p className="font-display text-xl tracking-[0.3em] text-forest">BELLEVA NAILS</p>
           {/* the salon's former name; people still search for it */}
           <p className="mt-2 font-body text-[12px] italic text-forest/60">Formerly Grand Nail Spa</p>
           <div className="mt-6 space-y-2 text-[13px] leading-relaxed text-muted-foreground">

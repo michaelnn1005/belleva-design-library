@@ -57,15 +57,15 @@ export function SiteHeader({
         <div className="mx-auto flex max-w-[1248px] md:max-w-[1280px] lg:max-w-[1328px] items-center justify-between px-6 py-5 md:px-10 lg:px-16">
           <Link
             to="/"
-            className={`font-display text-xl tracking-[0.3em] transition-colors duration-300 ${
+            className={`whitespace-nowrap font-display text-[17px] tracking-[0.22em] transition-colors duration-300 lg:text-xl lg:tracking-[0.3em] ${
               scrolled ? "text-forest" : overHero
             }`}
           >
-            BELLEVA
+            BELLEVA NAILS
           </Link>
 
-          <div className="flex items-center gap-10">
-            <nav className="hidden items-center gap-9 md:flex">
+          <div className="flex items-center gap-6 lg:gap-10">
+            <nav className="hidden items-center gap-6 md:flex lg:gap-9">
               {NAV_ITEMS.map((item) => {
                 if ("to" in item) {
                   const isActive = pathname === item.to;
@@ -143,9 +143,9 @@ export function SiteHeader({
             <Link
               to="/"
               onClick={() => setMenuOpen(false)}
-              className="font-display text-xl tracking-[0.3em] text-forest"
+              className="whitespace-nowrap font-display text-[17px] tracking-[0.22em] text-forest md:text-xl md:tracking-[0.3em]"
             >
-              BELLEVA
+              BELLEVA NAILS
             </Link>
             <button
               type="button"
