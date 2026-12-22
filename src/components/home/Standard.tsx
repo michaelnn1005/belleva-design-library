@@ -2,10 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Img } from "@/components/Img";
 import { IMAGES } from "@/lib/images";
-import { useScrollProgress } from "@/hooks/use-scroll-progress";
 
-// Desktop (lg+) pieces of the home "Belleva standard" section. Phones and tablets keep
-// the original heading and staggered lines.
+// Pieces of the home "Belleva standard" section, the same on every screen: the heading
+// whose words rise, the three questions that light up, and the tray photo with call-outs.
 
 function useInView<T extends HTMLElement>(threshold = 0.3) {
   const ref = useRef<T>(null);
@@ -33,7 +32,7 @@ export function AskHeading() {
   return (
     <h2
       ref={ref}
-      className={`std-heading mt-8 max-w-2xl font-display text-[58px] font-medium leading-[1.15] text-cream lining-nums ${inView ? "is-in" : ""}`}
+      className={`std-heading mt-8 max-w-2xl font-display text-[42px] font-medium md:text-[58px] leading-[1.15] text-cream lining-nums ${inView ? "is-in" : ""}`}
     >
       {words.map((w, i) => (
         <span key={w}>
@@ -60,13 +59,29 @@ const ASKS = [
 /** The three questions light up one by one as they scroll past the middle of the screen. */
 export function AskChecklist() {
   const rows = useRef<(HTMLAnchorElement | null)[]>([]);
-  const ref = useScrollProgress<HTMLDivElement>(() => {
-    const line = window.innerHeight * 0.7;
-    rows.current.forEach((el) => {
-      if (!el) return;
-      el.classList.toggle("is-lit", el.getBoundingClientRect().top < line);
-    });
-  });
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const line = window.innerHeight * 0.7;
+      rows.current.forEach((el) => {
+        if (!el) return;
+        el.classList.toggle("is-lit", el.getBoundingClientRect().top < line);
+      });
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    paint();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
   return (
     <div ref={ref} className="mt-10 flex max-w-[760px] flex-col">
       {ASKS.map((q, i) => (
@@ -100,7 +115,7 @@ export function TrayEvidence() {
         <Img
           image={IMAGES["standard-tray"]}
           alt="Sterilised tools and single-use files on a steel tray at Belleva Nails"
-          sizes="460px"
+          sizes="(min-width: 1024px) 460px, (min-width: 768px) 60vw, 100vw"
           className="std-tray-img h-full w-full object-cover"
         />
         <svg

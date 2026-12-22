@@ -218,12 +218,12 @@ const FAQ_GROUPS: FaqGroup[] = [
       {
         question: "What products do you use?",
         answer:
-          "FarmHouse Fresh for pedicures, a Texas farm skincare brand, and organic lotion for every massage. Our CBD is lab-tested: every bottle carries a QR code; scan it and read the lab report yourself.",
+          "FarmHouse Fresh for pedicures, a Texas farm skincare brand, and organic lotion for every massage. Our specialty products are lab-tested: every bottle carries a QR code; scan it and read the lab report yourself.",
       },
       {
         question: "Can I see the lab report?",
         answer:
-          "Yes, every CBD bottle in the salon has a QR code. Scan it and read the lab report yourself.",
+          "Yes, every specialty product in the salon has a QR code. Scan it and read the lab report yourself.",
       },
     ],
   },

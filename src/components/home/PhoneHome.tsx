@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ReviewTally } from "@/components/ReviewTally";
 import { Img } from "@/components/Img";
 import { BOOKING_URL } from "@/lib/designs";
-import { cropStyle, setByKey } from "@/lib/nail-sets";
+import { cropStyle } from "@/lib/nail-sets";
 import { useFadeUp } from "@/hooks/use-fade-up";
 import { PAGES } from "@/components/home/BridalStory";
 import { CLOSING_SETS, DIRECTIONS } from "@/components/home/RevealCta";
@@ -11,7 +10,7 @@ import { CLOSING_SETS, DIRECTIONS } from "@/components/home/RevealCta";
 // Phones and tablets (below lg): light versions of the desktop home's signature moments.
 // No pinned scrolling – everything is a normal page that you swipe sideways where there
 // is more to see, so it stays smooth on any phone:
-//   PhoneLookbook  – the hero: a swipeable strip of real sets (desktop: drifting columns)
+//   (the phone hero lives in PhoneHero)
 //   PhoneBridal    – the four bridal steps as swipe cards (desktop: the turning album)
 //   PhoneClosing   – a real-set photo and the booking copy (desktop: the growing photo)
 
@@ -88,100 +87,6 @@ function useStrip(count: number, autoMs?: number) {
 
 const STRIP =
   "relative flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-px-6 px-6 [scrollbar-width:none] md:scroll-px-10 md:px-10 [&::-webkit-scrollbar]:hidden";
-
-// ---------------------------------------------------------------- hero
-
-const HERO_SETS = [
-  "gallery-20-emerald-serpent",
-  "rose",
-  "turq",
-  "gallery-22-ink-current",
-  "linen",
-  "darkly",
-  "gallery-26-silver-bloom",
-  "amber",
-  "matcha",
-  "wings",
-  "gallery-25-retro-bloom",
-  "shinobi",
-].map(setByKey);
-
-export function PhoneLookbook({ onExplore }: { onExplore: () => void }) {
-  const { ref, active } = useStrip(HERO_SETS.length, 3200);
-
-  return (
-    <div className="relative z-10 flex min-h-svh flex-col justify-end pb-8 pt-[88px] lg:hidden">
-      <div className="flex flex-1 flex-col justify-end">
-        <div ref={ref} className={STRIP} aria-label="Real Belleva nail sets">
-          {HERO_SETS.map((set, i) => (
-            <figure key={set.key} className="m-0 shrink-0 snap-start">
-              <div
-                className="h-[max(220px,min(92vw,calc(100svh-525px),520px))] overflow-hidden rounded-[10px] bg-black/20 shadow-[0_24px_40px_-24px_rgba(0,0,0,0.7)]"
-                style={{ aspectRatio: `${set.image.width} / ${set.image.height}` }}
-              >
-                <Img
-                  image={set.image}
-                  alt={`${set.name} nail set by Belleva Nails`}
-                  sizes="(min-width: 1024px) 1px, (min-width: 768px) 380px, 86vw"
-                  priority={i === 0}
-                  skipOnDesktop
-                  className="h-full w-full object-cover"
-                  style={cropStyle(set.crop)}
-                />
-              </div>
-              <figcaption className="mt-2.5 text-[10px] uppercase tracking-[0.18em] text-cream/70">
-                {set.name}
-              </figcaption>
-            </figure>
-          ))}
-          <div aria-hidden="true" className="w-3 shrink-0" />
-        </div>
-        {/* where you are in the strip */}
-        <div className="mx-6 mt-4 flex items-center gap-4 md:mx-10">
-          <div className="relative h-px flex-1 bg-cream/20">
-            <div
-              className="absolute inset-y-0 left-0 bg-gold-light transition-all duration-500 ease-out"
-              style={{ width: `${((active + 1) / HERO_SETS.length) * 100}%` }}
-            />
-          </div>
-          <p className="text-[10px] tabular-nums tracking-[0.18em] text-cream/60">
-            {String(active + 1).padStart(2, "0")} / {HERO_SETS.length}
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-7 px-6 md:px-10">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-gold-light">
-          The Belleva lookbook
-        </p>
-        <h1 className="mt-3 font-display text-[46px] font-normal leading-[1.02] tracking-[-0.01em] text-cream lining-nums md:text-[64px]">
-          Find your <i className="text-gold-light">next</i> set.
-          <span className="sr-only"> Belleva Nails, nail salon in Denton, Texas.</span>
-        </h1>
-        <p className="mt-3 max-w-[340px] text-[15px] leading-[1.5] text-cream/85 md:max-w-[460px] md:text-[17px]">
-          Real designs, made in our Denton salon. Book the one you love.
-        </p>
-        <div className="mt-6 flex items-center gap-2.5">
-          <a
-            href={BOOKING_URL}
-            className="inline-flex min-h-[46px] items-center whitespace-nowrap rounded-full bg-cream px-5 text-[12px] uppercase tracking-[0.12em] text-forest active:bg-white"
-          >
-            Book an appointment
-          </a>
-          <button
-            type="button"
-            onClick={onExplore}
-            className="inline-flex min-h-[46px] items-center whitespace-nowrap rounded-full border border-cream/50 px-5 text-[12px] uppercase tracking-[0.12em] text-cream active:bg-cream/10"
-            aria-label="Scroll to services"
-          >
-            Explore
-          </button>
-        </div>
-        <ReviewTally tone="dark" delay={500} className="mt-6" />
-      </div>
-    </div>
-  );
-}
 
 // ---------------------------------------------------------------- bridal
 

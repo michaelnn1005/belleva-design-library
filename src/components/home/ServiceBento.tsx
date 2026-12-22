@@ -4,8 +4,9 @@ import { Img } from "@/components/Img";
 import { IMAGES, type OptimizedImage } from "@/lib/images";
 import { NAIL_SETS, cropStyle } from "@/lib/nail-sets";
 
-// Desktop (lg+) "What we do" as a photo grid: a tall Nails tile that cycles through real
-// sets (with the set's name in a chip), a wide Pedicure tile, and Waxing and Lashes below.
+// "What we do" as a photo grid: a tall Nails tile that cycles through real sets (with the
+// set's name in a chip), a wide Pedicure tile, and Waxing and Lashes below. Phones stack it
+// (Nails, then Pedicure, then Waxing and Lashes side by side); tablets keep the desktop grid.
 // Tiles open upward one by one as the grid scrolls into view; on hover the photo eases in,
 // a thin gold frame appears and a line of detail plus "Book" slides up.
 
@@ -13,6 +14,8 @@ type Tile = {
   key: "nails" | "pedi" | "wax" | "lash";
   name: string;
   hash: "nail-systems" | "pedicures" | "waxing" | "lashes";
+  /** Its own page, when it has one (otherwise the Services menu at `hash`). */
+  page?: "/pedicure";
   kicker: string;
   more: string;
   image?: OptimizedImage;
@@ -30,6 +33,7 @@ const TILES: Tile[] = [
     key: "pedi",
     name: "Pedicure",
     hash: "pedicures",
+    page: "/pedicure",
     kicker: "Classic to deluxe · from $26",
     more: "From a 20-minute refresh to the 80-minute Belleva Premium with jelly soak.",
     image: IMAGES["wwd-pedicure"],
@@ -85,7 +89,7 @@ export function ServiceBento() {
   return (
     <div ref={root} className={`bento relative mt-12 ${inView ? "is-in" : ""}`}>
       {/* sits on the same line as the "What we do." heading above */}
-      <div className="absolute -top-[58px] right-0">
+      <div className="mb-5 lg:absolute lg:-top-[58px] lg:right-0 lg:mb-0">
         <Link
           to="/services"
           className="border-b border-forest/40 pb-0.5 text-[12px] uppercase tracking-[0.16em] text-forest transition-colors hover:border-gold"
@@ -97,8 +101,7 @@ export function ServiceBento() {
         {TILES.map((t, i) => (
           <Link
             key={t.key}
-            to="/services"
-            hash={t.hash}
+            {...(t.page ? { to: t.page } : { to: "/services", hash: t.hash })}
             className={`bento-tile bento-${t.key}`}
             style={{ transitionDelay: `${i * 0.12}s` }}
           >
@@ -116,7 +119,7 @@ export function ServiceBento() {
                           image={set.image}
                           alt={j === shown ? `${set.name} nail set by Belleva Nails` : ""}
                           decorative={j !== shown}
-                          sizes="(min-width: 1024px) 560px, 1px"
+                          sizes="(min-width: 1024px) 560px, (min-width: 768px) 40vw, 100vw"
                           className="h-full w-full object-cover"
                           style={cropStyle(set.crop)}
                         />
@@ -135,7 +138,7 @@ export function ServiceBento() {
                             image={set.image}
                             alt={j === shown ? `${set.name} nail set by Belleva Nails` : ""}
                             decorative={j !== shown}
-                            sizes="(min-width: 1024px) 560px, 1px"
+                            sizes="(min-width: 1024px) 560px, (min-width: 768px) 40vw, 100vw"
                             className="bento-whole absolute inset-0 h-full w-full object-contain"
                           />
                         </>
@@ -151,8 +154,8 @@ export function ServiceBento() {
                     decorative
                     sizes={
                       t.key === "pedi"
-                        ? "(min-width: 1024px) 760px, 1px"
-                        : "(min-width: 1024px) 380px, 1px"
+                        ? "(min-width: 1024px) 760px, (min-width: 768px) 55vw, 100vw"
+                        : "(min-width: 1024px) 380px, (min-width: 768px) 28vw, 50vw"
                     }
                     className="h-full w-full object-cover"
                   />

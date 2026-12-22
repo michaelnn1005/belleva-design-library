@@ -13,7 +13,7 @@ const STD_BOOKING_URL =
 
 const TITLE = "The Belleva Standard · Nail Salon in Denton, TX";
 const DESCRIPTION =
-  "A 14-day guarantee, hospital-grade tool cleaning, single-use files and lab-tested CBD: what to expect at Belleva Nails, a nail salon in Denton, TX.";
+  "A 14-day guarantee, hospital-grade tool cleaning, single-use files and lab-tested products: what to expect at Belleva Nails, a nail salon in Denton, TX.";
 
 export const Route = createFileRoute("/standard")({
   head: () => ({
@@ -77,7 +77,7 @@ const PROMISES: PromiseItem[] = [
   {
     n: "03",
     title: "Products you can check.",
-    short: "Every CBD bottle has a QR code. Scan it and read the lab report.",
+    short: "Every specialty bottle has a QR code. Scan it and read the lab report.",
     detail:
       "Our pedicure products come from FarmHouse Fresh, a plant-based skincare brand from a Texas farm a few hours away. Everything else is chosen the same way: we’d use it on our own hands.",
     image: IMAGES["faq-hygiene-products"],

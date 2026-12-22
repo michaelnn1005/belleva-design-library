@@ -1,190 +1,26 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StickyBottomBar } from "@/components/StickyBottomBar";
 import { canonicalLink, shareMeta } from "@/lib/marketing";
 import { useFadeUp } from "@/hooks/use-fade-up";
-import { PhoneBridal, PhoneClosing, PhoneLookbook } from "@/components/home/PhoneHome";
-import { Img } from "@/components/Img";
+import { PhoneBridal, PhoneClosing } from "@/components/home/PhoneHome";
+import { PhoneHero } from "@/components/home/PhoneHero";
 import { LookbookHero } from "@/components/LookbookHero";
 import { ServiceBento } from "@/components/home/ServiceBento";
-import { RealRibbon } from "@/components/home/RealRibbon";
+import { PhoneRealRibbon, RealRibbon } from "@/components/home/RealRibbon";
 import { RevealCta } from "@/components/home/RevealCta";
 import { AskChecklist, AskHeading, TrayEvidence } from "@/components/home/Standard";
 import { BridalStory } from "@/components/home/BridalStory";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
-import { IMAGES, type OptimizedImage } from "@/lib/images";
 import { SalonTour } from "@/components/home/SalonTour";
 import { ClientReviews } from "@/components/home/ClientReviews";
-
-// Finished sets from the salon's own posts (photos in scripts/originals/gallery-*).
-// Add a set: drop its photo there, run scripts/optimize-images.ts, add a line here.
-const NAIL_SLIDES: { image: OptimizedImage; name: string }[] = [
-  { image: IMAGES["gallery-01-rose-veil"], name: "Rosé Veil" },
-  { image: IMAGES["gallery-02-milky-orbit"], name: "Milky Orbit" },
-  { image: IMAGES["gallery-03-polished-charm"], name: "Polished Charm" },
-  { image: IMAGES["gallery-04-matcha-plaid-french"], name: "Matcha Plaid French" },
-  { image: IMAGES["gallery-05-linen-bloom"], name: "Linen Bloom" },
-  { image: IMAGES["gallery-06-sculpted-elegance"], name: "Sculpted Elegance" },
-  { image: IMAGES["gallery-07-verdant-drift"], name: "Verdant Drift" },
-  { image: IMAGES["gallery-08-lemon-meadow"], name: "Lemon Meadow" },
-  { image: IMAGES["gallery-09-balanced-form"], name: "Balanced Form" },
-  { image: IMAGES["gallery-10-darkly-iconic"], name: "Darkly Iconic" },
-  { image: IMAGES["gallery-11-turquoise-rodeo"], name: "Turquoise Rodeo" },
-  { image: IMAGES["gallery-12-shadow-web"], name: "Shadow Web" },
-  { image: IMAGES["gallery-13-iridescent-wings"], name: "Iridescent butterfly-wing set" },
-  { image: IMAGES["gallery-14-amber-foil"], name: "Amber gold-foil set" },
-  { image: IMAGES["gallery-15-harlequin-set"], name: "Harlequin Set" },
-  { image: IMAGES["gallery-16-shinobi-edge"], name: "Shinobi Edge" },
-  { image: IMAGES["gallery-17-thriller-set"], name: "Thriller Set" },
-];
-const SLIDE_MS = 3000;
-// Slideshow sits full-width on phones, then in the left column of the services grid.
-const SLIDE_SIZES = "(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw";
-
-function NailsSlideshow() {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [reduced, setReduced] = useState(false);
-  const [tick, setTick] = useState(0);
-  const touchX = useRef<number | null>(null);
-
-  const goNext = () => {
-    setIndex((i) => (i + 1) % NAIL_SLIDES.length);
-    setTick((t) => t + 1);
-  };
-
-  const goPrev = () => {
-    setIndex((i) => (i - 1 + NAIL_SLIDES.length) % NAIL_SLIDES.length);
-    setTick((t) => t + 1);
-  };
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const onChange = () => setReduced(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-
-  useEffect(() => {
-    if (paused || reduced) return;
-    const id = window.setInterval(goNext, SLIDE_MS);
-    return () => window.clearInterval(id);
-  }, [paused, reduced, tick]);
-
-  return (
-    <div>
-      <div
-        className="relative aspect-[4/5] w-full overflow-hidden rounded-[10px] bg-cream"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onTouchStart={(e) => {
-          setPaused(true);
-          touchX.current = e.touches[0]?.clientX ?? null;
-        }}
-        onTouchEnd={(e) => {
-          setPaused(false);
-          const start = touchX.current;
-          const end = e.changedTouches[0]?.clientX ?? null;
-          touchX.current = null;
-          if (start === null || end === null) return;
-          const dx = end - start;
-          if (Math.abs(dx) < 40) return;
-          if (dx < 0) {
-            goNext();
-          } else {
-            goPrev();
-          }
-        }}
-      >
-        {NAIL_SLIDES.map((slide, i) => {
-          // Only the current slide and its neighbours are mounted, so the photo
-          // after the one on screen is already loaded and the rest wait their turn.
-          const n = NAIL_SLIDES.length;
-          const near = i === index || i === (index + 1) % n || i === (index - 1 + n) % n;
-          if (!near) return null;
-          return (
-            <Img
-              key={slide.name}
-              image={slide.image}
-              alt={`${slide.name} by Belleva Nails`}
-              sizes={SLIDE_SIZES}
-              className="absolute inset-0 h-full w-full object-cover object-center"
-              style={{
-                opacity: i === index ? 1 : 0,
-                transition: reduced ? "none" : "opacity 0.9s ease-in-out",
-              }}
-            />
-          );
-        })}
-
-        <button
-          type="button"
-          onClick={goPrev}
-          aria-label="Previous nail photo"
-          className="absolute left-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center opacity-80 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] transition-opacity active:opacity-100"
-        >
-          <svg
-            width="14"
-            height="28"
-            viewBox="0 0 14 28"
-            fill="none"
-            stroke="#F5F0E8"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <polyline points="11,2 3,14 11,26" />
-          </svg>
-        </button>
-
-        <button
-          type="button"
-          onClick={goNext}
-          aria-label="Next nail photo"
-          className="absolute right-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center opacity-80 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] transition-opacity active:opacity-100"
-        >
-          <svg
-            width="14"
-            height="28"
-            viewBox="0 0 14 28"
-            fill="none"
-            stroke="#F5F0E8"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <polyline points="3,2 11,14 3,26" />
-          </svg>
-        </button>
-      </div>
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-        {NAIL_SLIDES.map((slide, i) => (
-          <button
-            key={slide.name}
-            type="button"
-            aria-label={`Show ${slide.name}`}
-            onClick={() => {
-              setIndex(i);
-              setTick((t) => t + 1);
-            }}
-            className="h-[6px] w-[6px] rounded-full transition-colors duration-300"
-            style={{ backgroundColor: i === index ? "#8A7340" : "#CFC8BA" }}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
 
 
 const TITLE = "Belleva Nails · Nail Salon in Denton, TX";
 const DESCRIPTION =
-  "Nail salon in Denton, TX: Gel-X, builder gel, dip powder, acrylic, CBD pedicures with organic lotion, lashes and waxing. Book the design you love.";
+  "Nail salon in Denton, TX: Gel-X, builder gel, dip powder, acrylic, pedicures with organic lotion, lashes and waxing. Book the design you love.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -239,82 +75,6 @@ const CLIENT_QUOTES: { name: string; text: string }[] = [
   },
 ];
 
-function Placeholder({
-  tone,
-  src,
-  alt = "",
-  className = "",
-}: {
-  tone: string;
-  src?: string;
-  alt?: string;
-  className?: string;
-}) {
-  const { ref, visible } = useFadeUp();
-  const light = tone !== "#3A5A4A";
-  return (
-    <div
-      ref={ref}
-      className={`fade-up ${visible ? "fade-in-visible" : ""} relative aspect-[4/5] overflow-hidden rounded-[10px] ${className}`}
-      style={{ backgroundColor: src ? undefined : tone }}
-    >
-      {src ? (
-        <img
-          src={src}
-          alt={alt}
-          className="h-full w-full object-cover object-center"
-          loading="lazy"
-        />
-      ) : (
-        <span
-          className="eyebrow absolute inset-0 flex items-center justify-center"
-          style={{ color: light ? "#8A7340" : "#F5F0E8" }}
-        >
-          Photo
-        </span>
-      )}
-    </div>
-  );
-}
-
-function StaggeredAskLines() {
-  const { ref, visible, reduced } = useFadeUp();
-  const lines = [
-    "Ask to see the lab reports.",
-    "Ask us to open the tool pouch in front of you.",
-    "Ask why we chose your tech for you.",
-  ];
-
-  return (
-    <div ref={ref} className="mt-10 flex flex-col gap-7 lg:max-w-[760px]">
-      {lines.map((line, i) => {
-        const animated = visible || reduced;
-        return (
-          <Link
-            key={line}
-            to="/standard"
-            hash="ask"
-            className={`group block transition-all duration-700 ease-out ${
-              animated ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-            }`}
-            style={{ transitionDelay: reduced ? "0ms" : `${i * 80}ms` }}
-          >
-            <div className="h-px w-full bg-gold/40" />
-            <div className="flex items-baseline justify-between gap-4 pt-4">
-              <p className="font-display text-[21px] font-normal leading-[1.4] text-cream/80 transition-colors duration-200 group-hover:text-cream">
-                {line}
-              </p>
-              <span className="text-[16px] text-gold opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                →
-              </span>
-            </div>
-          </Link>
-        );
-      })}
-    </div>
-  );
-}
-
 function VisionQuote() {
   const { ref, visible } = useFadeUp();
 
@@ -358,27 +118,6 @@ function VisionQuote() {
 function ServicesSection() {
   const { ref, visible } = useFadeUp();
 
-  const indexItems = [
-    {
-      index: "01",
-      name: "Pedicure",
-      line: "care and color, classic to deluxe",
-      hash: "pedicures",
-    },
-    {
-      index: "02",
-      name: "Waxing",
-      line: "quick, clean, precise",
-      hash: "waxing",
-    },
-    {
-      index: "03",
-      name: "Lashes",
-      line: "ask us when you book",
-      hash: "lashes",
-    },
-  ];
-
   return (
     <section
       id="services"
@@ -387,68 +126,42 @@ function ServicesSection() {
     >
       <div className="mx-auto max-w-[1200px]">
         <p className="eyebrow">Services</p>
-        <h2 className="mt-5 font-display text-[28px] leading-[1.2] text-forest md:text-[40px] lg:text-[48px]">
+        <h2 className="mt-5 font-display text-[36px] leading-[1.2] text-forest md:text-[44px] lg:text-[48px]">
           What we do.
         </h2>
 
-        {/* Desktop: the services as a photo grid. */}
-        <div className="hidden lg:block">
-          <ServiceBento />
-        </div>
+        {/* The services as a photo grid, the same on every screen. */}
+        <ServiceBento />
 
-        {/* Phones and tablets: slideshow, then nails + index */}
-        <div className="md:grid md:grid-cols-2 md:items-start md:gap-10 lg:hidden">
-        <div className="mt-10">
-          <NailsSlideshow />
-        </div>
-
-        <div className="md:mt-10">
-        <Link to="/services" hash="nail-systems" className="mt-6 block md:mt-0">
-          <div>
-            <h3 className="font-display text-[26px] leading-[1.2] text-forest lg:text-[32px]">
-              Nails
-            </h3>
-            <p className="mt-2 text-[12px] uppercase tracking-[1.5px] text-muted-foreground">
-              Gel-X · Builder gel · Acrylic · Dip
-            </p>
-            <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
-              Sets and designs, built to last two to three weeks.
-            </p>
-          </div>
-        </Link>
-
-
-        <div className="mt-12 md:mt-10">
-          {indexItems.map((item) => (
+        {/* A page for each service */}
+        <nav
+          aria-label="Service pages"
+          className="mt-8 flex flex-wrap items-baseline gap-x-5 gap-y-3 border-t border-forest/12 pt-6 lg:mt-10"
+        >
+          <span className="text-[11px] uppercase tracking-[0.14em] text-gold">More on</span>
+          {SERVICE_LINKS.map(([to, label]) => (
             <Link
-              key={item.name}
-              to="/services"
-              hash={item.hash}
-              className="block border-t border-[#E5DFD3] py-6 transition-colors hover:bg-cream/30"
+              key={to}
+              to={to}
+              className="font-display text-[20px] text-forest underline decoration-transparent decoration-1 underline-offset-[6px] transition-colors hover:decoration-gold lg:text-[22px]"
             >
-              <div className="flex items-start gap-4">
-                <span className="w-8 shrink-0 pt-1 font-sans text-[11px] uppercase tracking-[1px] text-gold">
-                  {item.index}
-                </span>
-                <div className="flex flex-col md:flex-row md:items-baseline md:gap-3">
-                  <h3 className="font-display text-[22px] leading-[1.2] text-forest">
-                    {item.name}
-                  </h3>
-                  <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground md:mt-0">
-                    {item.line}
-                  </p>
-                </div>
-              </div>
+              {label}
             </Link>
           ))}
-          <div className="border-b border-[#E5DFD3]" />
-        </div>
-        </div>
-        </div>
+        </nav>
       </div>
     </section>
   );
 }
+
+const SERVICE_LINKS = [
+  ["/gel-x", "Gel-X"],
+  ["/builder-gel", "Builder gel"],
+  ["/dip-powder", "Dip powder"],
+  ["/acrylic-nails", "Acrylic"],
+  ["/manicure", "Manicure"],
+  ["/pedicure", "Pedicure"],
+] as const;
 
 function Index() {
   // Desktop: the Standard section's rounded top flattens as it slides up to the top of the screen.
@@ -467,7 +180,9 @@ function Index() {
     const onScroll = () => {
       const hero = document.getElementById("hero");
       const threshold = hero ? hero.offsetHeight - 20 : window.innerHeight - 20;
-      setHeroPassed(window.scrollY > threshold);
+      // Desktop: the header stays clear over the full-screen hero. Phones and tablets: the
+      // hero is taller than the screen, so the header turns solid as soon as the page moves.
+      setHeroPassed(window.scrollY > (window.innerWidth < 1024 ? 24 : threshold));
       setShowBar(window.scrollY > 420);
     };
     onScroll();
@@ -481,21 +196,21 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background">
-      <SiteHeader heroPassed={heroPassed} lightHeroOnDesktop />
+      <SiteHeader heroPassed={heroPassed} lightHero />
 
       <section
         id="hero"
-        className="relative min-h-svh w-full overflow-hidden bg-forest lg:h-screen lg:bg-cream"
+        className="relative w-full overflow-hidden bg-cream lg:h-screen"
       >
-        {/* Phones and tablets: a swipeable strip of real sets. Desktop: the drifting lookbook. */}
-        <PhoneLookbook onExplore={scrollToServices} />
-
+        {/* Phones: the lookbook folded to one screen. Tablets and desktop: the drifting lookbook. */}
+        <PhoneHero onExplore={scrollToServices} />
         <LookbookHero onExplore={scrollToServices} />
       </section>
 
       <ServicesSection />
 
       <RealRibbon />
+      <PhoneRealRibbon />
 
       {/* Desktop: this section slides up over the pinned "real" band like a curtain, its
           rounded top flattening as it reaches the top of the screen. */}
@@ -503,29 +218,12 @@ function Index() {
         ref={standardRef}
         className="relative bg-forest px-6 py-24 md:px-10 md:py-20 lg:z-10 lg:-mt-[35vh] lg:rounded-t-[48px] lg:px-16 lg:py-28 lg:shadow-[0_-40px_80px_-40px_rgba(13,18,15,0.45)]"
       >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-5 top-0 z-0 select-none font-display text-[180px] leading-none text-cream/7 md:-right-8 md:top-48 md:text-[260px] lg:hidden"
-        >
-          14
-        </span>
         {/* Desktop: the questions left, the sterilised tray they are about right. */}
         <div className="relative z-10 mx-auto max-w-[1200px] lg:grid lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
           <div>
           <p className="eyebrow">The Belleva standard</p>
-          <h2 className="mt-8 max-w-2xl font-display text-[40px] font-medium leading-[1.15] text-cream lining-nums md:text-[58px] lg:hidden">
-            Things you’re allowed to ask here.
-          </h2>
-          <div className="hidden lg:block">
-            <AskHeading />
-          </div>
-
-          <div className="lg:hidden">
-            <StaggeredAskLines />
-          </div>
-          <div className="hidden lg:block">
-            <AskChecklist />
-          </div>
+          <AskHeading />
+          <AskChecklist />
 
           <div className="mt-7">
             <p className="text-[14px] text-cream/70">
@@ -551,7 +249,7 @@ function Index() {
             </a>
           </p>
           </div>
-          <div className="hidden lg:block">
+          <div className="mt-12 md:mx-auto md:max-w-[440px] lg:mt-0 lg:max-w-none">
             <TrayEvidence />
           </div>
         </div>

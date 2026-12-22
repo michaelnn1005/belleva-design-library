@@ -38,8 +38,14 @@ export const OLD_PAGES: Record<string, string> = {
 const OLD_POST_TOPICS: [RegExp, string][] = [
   [/wedding|bridal/i, "/bridal"],
   [/nail-tech-job|careers?|hiring/i, "/careers"],
-  [/dip-powder|nail-fungus/i, "/faq"],
-  [/cbd|lotion|gel-x|builder|pedicure|manicure|nail-care|nail-art|lash|opi-nail|nail-salon/i, "/services"],
+  [/nail-fungus/i, "/faq"],
+  [/dip-powder|sns/i, "/dip-powder"],
+  [/gel-x/i, "/gel-x"],
+  [/builder/i, "/builder-gel"],
+  [/acrylic/i, "/acrylic-nails"],
+  [/pedicure|cbd/i, "/pedicure"],
+  [/manicure/i, "/manicure"],
+  [/lotion|nail-care|nail-art|lash|opi-nail|nail-salon/i, "/services"],
 ];
 
 /** Hosts that are copies of the site (tests, Lovable). Google is told not to list them. */

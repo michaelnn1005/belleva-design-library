@@ -231,7 +231,7 @@
   animation-play-state: paused;
 }
 
-/* Home hero, desktop only (the block is display:none below lg). */
+/* Home hero: the drifting lookbook columns (LookbookHero, and PhoneHero on phones). */
 @keyframes lookbook-up {
   from { transform: translateY(0); }
   to { transform: translateY(-50%); }
@@ -336,7 +336,7 @@
   vertical-align: bottom;
 }
 
-/* Home hero, desktop only (inside LookbookHero, hidden below lg). */
+/* Home hero headline (inside LookbookHero). */
 .hero-line {
   display: block;
   overflow: hidden;
@@ -440,7 +440,7 @@
   .hero-live-dot::after { animation: none; }
 }
 
-/* Home "What we do", desktop only (ServiceBento, hidden below lg). */
+/* Home "What we do" (ServiceBento): the photo grid, on every screen. */
 .bento-grid {
   display: grid;
   grid-template-columns: 1.2fr 1fr 1fr;
@@ -555,12 +555,33 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+/* Tablets: the desktop grid, shorter rows and smaller names. */
+@media (max-width: 1023.98px) {
+  .bento-grid { grid-template-rows: 250px 250px; gap: 12px; }
+  .bento-name { font-size: 38px; }
+  .bento-nails .bento-name { font-size: 60px; }
+  .bento-text { left: 22px; right: 22px; bottom: 20px; }
+  .bento-chip { left: 16px; top: 16px; }
+}
+/* Phones: Nails, then Pedicure, then Waxing and Lashes side by side. With no hover on a
+   phone, the line of detail under Nails and Pedicure always shows. */
+@media (max-width: 767.98px) {
+  .bento-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 460px 230px 210px; }
+  .bento-nails { grid-row: auto; grid-column: 1 / 3; }
+  .bento-pedi { grid-column: 1 / 3; }
+  .bento-name { font-size: 34px; }
+  .bento-nails .bento-name { font-size: 56px; }
+  .bento-text { left: 18px; right: 18px; bottom: 16px; }
+  .bento-wax .bento-kicker, .bento-lash .bento-kicker { font-size: 9.5px; letter-spacing: 0.14em; }
+  .bento-nails .bento-more, .bento-pedi .bento-more { max-height: 100px; opacity: 1; margin-top: 8px; }
+  .bento-nails .bento-more > .block, .bento-pedi .bento-more > .block { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .bento-tile { clip-path: none; transition: none; }
   .bento-shot img { scale: 1; animation: none !important; }
 }
 
-/* Home "Belleva standard", desktop only (components in home/Standard.tsx, hidden below lg). */
+/* Home "Belleva standard" (components in home/Standard.tsx), every screen. */
 .std-mask { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.04em 0.12em; margin: 0 -0.04em -0.12em; }
 .std-word { display: inline-block; transform: translateY(110%); }
 .std-heading.is-in .std-word { animation: hero-line-rise 1.15s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
@@ -660,6 +681,12 @@
 .std-tag-sub { display: block; margin-top: 2px; font-size: 10px; letter-spacing: 0.1em; text-transform: none; color: rgb(243 239 230 / 0.7); }
 .std-tray.is-in .std-tag-1 { opacity: 1; transform: none; transition-delay: 0.9s; }
 .std-tray.is-in .std-tag-2 { opacity: 1; transform: none; transition-delay: 1.4s; }
+@media (max-width: 767.98px) {
+  .std-row { grid-template-columns: 40px minmax(0, 1fr) 20px; padding: 18px 0 20px; }
+  .std-q { font-size: 20px; }
+  .std-tag { font-size: 10px; }
+  .std-tag-1 { white-space: normal; max-width: 70%; }
+}
 @media (prefers-reduced-motion: reduce) {
   .std-word { transform: none; }
   .std-heading.is-in .std-word, .std-heading.is-in .std-ask { animation: none; }

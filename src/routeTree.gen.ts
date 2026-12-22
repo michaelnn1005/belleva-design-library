@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AcrylicNailsRouteImport } from './routes/acrylic-nails'
 import { Route as BookingRouteImport } from './routes/booking'
 import { Route as BridalRouteImport } from './routes/bridal'
+import { Route as BuilderGelRouteImport } from './routes/builder-gel'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DipPowderRouteImport } from './routes/dip-powder'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as GelXRouteImport } from './routes/gel-x'
+import { Route as ManicureRouteImport } from './routes/manicure'
+import { Route as PedicureRouteImport } from './routes/pedicure'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as StandardRouteImport } from './routes/standard'
@@ -22,6 +28,11 @@ import { Route as StandardRouteImport } from './routes/standard'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcrylicNailsRoute = AcrylicNailsRouteImport.update({
+  id: '/acrylic-nails',
+  path: '/acrylic-nails',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BookingRoute = BookingRouteImport.update({
@@ -34,6 +45,11 @@ const BridalRoute = BridalRouteImport.update({
   path: '/bridal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BuilderGelRoute = BuilderGelRouteImport.update({
+  id: '/builder-gel',
+  path: '/builder-gel',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CareersRoute = CareersRouteImport.update({
   id: '/careers',
   path: '/careers',
@@ -44,9 +60,29 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DipPowderRoute = DipPowderRouteImport.update({
+  id: '/dip-powder',
+  path: '/dip-powder',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GelXRoute = GelXRouteImport.update({
+  id: '/gel-x',
+  path: '/gel-x',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ManicureRoute = ManicureRouteImport.update({
+  id: '/manicure',
+  path: '/manicure',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PedicureRoute = PedicureRouteImport.update({
+  id: '/pedicure',
+  path: '/pedicure',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -67,22 +103,34 @@ const StandardRoute = StandardRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/acrylic-nails': typeof AcrylicNailsRoute
   '/booking': typeof BookingRoute
   '/bridal': typeof BridalRoute
+  '/builder-gel': typeof BuilderGelRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/dip-powder': typeof DipPowderRoute
   '/faq': typeof FaqRoute
+  '/gel-x': typeof GelXRoute
+  '/manicure': typeof ManicureRoute
+  '/pedicure': typeof PedicureRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/standard': typeof StandardRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/acrylic-nails': typeof AcrylicNailsRoute
   '/booking': typeof BookingRoute
   '/bridal': typeof BridalRoute
+  '/builder-gel': typeof BuilderGelRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/dip-powder': typeof DipPowderRoute
   '/faq': typeof FaqRoute
+  '/gel-x': typeof GelXRoute
+  '/manicure': typeof ManicureRoute
+  '/pedicure': typeof PedicureRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/standard': typeof StandardRoute
@@ -90,11 +138,17 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/acrylic-nails': typeof AcrylicNailsRoute
   '/booking': typeof BookingRoute
   '/bridal': typeof BridalRoute
+  '/builder-gel': typeof BuilderGelRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/dip-powder': typeof DipPowderRoute
   '/faq': typeof FaqRoute
+  '/gel-x': typeof GelXRoute
+  '/manicure': typeof ManicureRoute
+  '/pedicure': typeof PedicureRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/standard': typeof StandardRoute
@@ -103,33 +157,51 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/acrylic-nails'
     | '/booking'
     | '/bridal'
+    | '/builder-gel'
     | '/careers'
     | '/contact'
+    | '/dip-powder'
     | '/faq'
+    | '/gel-x'
+    | '/manicure'
+    | '/pedicure'
     | '/privacy'
     | '/services'
     | '/standard'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/acrylic-nails'
     | '/booking'
     | '/bridal'
+    | '/builder-gel'
     | '/careers'
     | '/contact'
+    | '/dip-powder'
     | '/faq'
+    | '/gel-x'
+    | '/manicure'
+    | '/pedicure'
     | '/privacy'
     | '/services'
     | '/standard'
   id:
     | '__root__'
     | '/'
+    | '/acrylic-nails'
     | '/booking'
     | '/bridal'
+    | '/builder-gel'
     | '/careers'
     | '/contact'
+    | '/dip-powder'
     | '/faq'
+    | '/gel-x'
+    | '/manicure'
+    | '/pedicure'
     | '/privacy'
     | '/services'
     | '/standard'
@@ -137,11 +209,17 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AcrylicNailsRoute: typeof AcrylicNailsRoute
   BookingRoute: typeof BookingRoute
   BridalRoute: typeof BridalRoute
+  BuilderGelRoute: typeof BuilderGelRoute
   CareersRoute: typeof CareersRoute
   ContactRoute: typeof ContactRoute
+  DipPowderRoute: typeof DipPowderRoute
   FaqRoute: typeof FaqRoute
+  GelXRoute: typeof GelXRoute
+  ManicureRoute: typeof ManicureRoute
+  PedicureRoute: typeof PedicureRoute
   PrivacyRoute: typeof PrivacyRoute
   ServicesRoute: typeof ServicesRoute
   StandardRoute: typeof StandardRoute
@@ -154,6 +232,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/acrylic-nails': {
+      id: '/acrylic-nails'
+      path: '/acrylic-nails'
+      fullPath: '/acrylic-nails'
+      preLoaderRoute: typeof AcrylicNailsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/booking': {
@@ -170,6 +255,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BridalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/builder-gel': {
+      id: '/builder-gel'
+      path: '/builder-gel'
+      fullPath: '/builder-gel'
+      preLoaderRoute: typeof BuilderGelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/careers': {
       id: '/careers'
       path: '/careers'
@@ -184,11 +276,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dip-powder': {
+      id: '/dip-powder'
+      path: '/dip-powder'
+      fullPath: '/dip-powder'
+      preLoaderRoute: typeof DipPowderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/faq': {
       id: '/faq'
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gel-x': {
+      id: '/gel-x'
+      path: '/gel-x'
+      fullPath: '/gel-x'
+      preLoaderRoute: typeof GelXRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/manicure': {
+      id: '/manicure'
+      path: '/manicure'
+      fullPath: '/manicure'
+      preLoaderRoute: typeof ManicureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pedicure': {
+      id: '/pedicure'
+      path: '/pedicure'
+      fullPath: '/pedicure'
+      preLoaderRoute: typeof PedicureRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -217,11 +337,17 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AcrylicNailsRoute: AcrylicNailsRoute,
   BookingRoute: BookingRoute,
   BridalRoute: BridalRoute,
+  BuilderGelRoute: BuilderGelRoute,
   CareersRoute: CareersRoute,
   ContactRoute: ContactRoute,
+  DipPowderRoute: DipPowderRoute,
   FaqRoute: FaqRoute,
+  GelXRoute: GelXRoute,
+  ManicureRoute: ManicureRoute,
+  PedicureRoute: PedicureRoute,
   PrivacyRoute: PrivacyRoute,
   ServicesRoute: ServicesRoute,
   StandardRoute: StandardRoute,

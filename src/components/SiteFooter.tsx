@@ -61,7 +61,27 @@ export function SiteFooter() {
           </div>
         )}
       </div>
-      <div className="mx-auto mt-14 flex max-w-[1200px] flex-wrap gap-x-4 gap-y-1 border-t border-[#E5DFD3] pt-6 text-[12px] text-muted-foreground lining-nums">
+      {/* Every service page, so each one is a click from anywhere on the site. */}
+      <nav
+        aria-label="Services"
+        className="mx-auto mt-14 flex max-w-[1200px] flex-wrap items-baseline gap-x-5 gap-y-2 border-t border-[#E5DFD3] pt-6 text-[12px] text-forest/70"
+      >
+        <span className="font-sans text-[11px] uppercase tracking-[0.14em] text-gold">Services</span>
+        {([
+          ["/pedicure", "Pedicure"],
+          ["/manicure", "Manicure"],
+          ["/gel-x", "Gel-X"],
+          ["/builder-gel", "Builder gel"],
+          ["/dip-powder", "Dip powder"],
+          ["/acrylic-nails", "Acrylic"],
+          ["/bridal", "Bridal"],
+        ] as const).map(([to, label]) => (
+          <Link key={to} to={to} className="transition-colors hover:text-forest hover:underline">
+            {label}
+          </Link>
+        ))}
+      </nav>
+      <div className="mx-auto mt-6 flex max-w-[1200px] flex-wrap gap-x-4 gap-y-1 border-t border-[#E5DFD3] pt-6 text-[12px] text-muted-foreground lining-nums">
         <span>© {new Date().getFullYear()} Belleva Nails</span>
         <Link to="/privacy" className="transition-colors hover:text-forest">Privacy &amp; SMS Terms</Link>
       </div>

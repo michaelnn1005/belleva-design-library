@@ -225,3 +225,67 @@ export function RealRibbon() {
     </section>
   );
 }
+
+// Phones and tablets: the same band without the pinned scroll. The sentence is set as on
+// desktop ("real" filled with a real set, gold full stop), and the row of sets drifts on its own.
+export function PhoneRealRibbon() {
+  return (
+    <section aria-label="Every set here is real" className="overflow-hidden bg-cream py-20 md:py-24 lg:hidden">
+      <p className="px-6 font-display text-[56px] font-normal leading-[1.02] tracking-[-0.015em] text-forest md:px-10 md:text-[88px]">
+        Every set here is{" "}
+        <span
+          className="real-photo"
+          style={{
+            backgroundImage: `linear-gradient(rgb(29 49 39 / .12), rgb(29 49 39 / .12)), url(${variantUrl(INSIDE[1]!.image)})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center 40%",
+            filter: "none",
+          }}
+        >
+          real
+        </span>
+        <span className="text-gold">.</span>
+      </p>
+
+      <div className="mt-10">
+        <div className="real-row flex w-max">
+          {[0, 1, 2].flatMap((copy) =>
+            ROW.map((set) => (
+              <figure
+                key={`${copy}-${set.key}`}
+                aria-hidden={copy > 0 || undefined}
+                className="m-0 shrink-0 pr-4 md:pr-6"
+              >
+                <div
+                  className="h-[260px] overflow-hidden rounded-[12px] shadow-[0_24px_40px_-30px_rgba(0,0,0,0.6)] md:h-[320px]"
+                  style={{ aspectRatio: `${set.image.width} / ${set.image.height}` }}
+                >
+                  <Img
+                    image={set.image}
+                    alt={copy ? "" : `${set.name} nail set by Belleva Nails`}
+                    decorative={copy > 0}
+                    sizes="240px"
+                    className="h-full w-full object-cover"
+                    style={cropStyle(set.crop)}
+                  />
+                </div>
+                <figcaption className="mt-2.5 text-[10px] uppercase tracking-[0.18em] text-forest">
+                  {set.name}
+                </figcaption>
+              </figure>
+            )),
+          )}
+        </div>
+      </div>
+
+      <div className="mx-6 mt-8 flex flex-col gap-3 border-t border-gold/60 pt-4 text-[11px] uppercase tracking-[0.18em] text-muted-foreground md:mx-10 md:flex-row md:justify-between">
+        <span>
+          Made in <b className="font-medium text-forest">our Denton salon</b> · by our own techs
+        </span>
+        <a href={BOOKING_URL} className="text-forest">
+          Book the one you love <span className="text-gold">→</span>
+        </a>
+      </div>
+    </section>
+  );
+}

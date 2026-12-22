@@ -17,10 +17,13 @@ const NAV_ITEMS: NavItem[] = [
 export function SiteHeader({
   heroPassed = true,
   lightHeroOnDesktop = false,
+  lightHero = false,
 }: {
   heroPassed?: boolean;
   /** The page's hero is light at lg+, so the transparent header needs dark text there. */
   lightHeroOnDesktop?: boolean;
+  /** The page's hero is light at every size, so the transparent header always uses dark text. */
+  lightHero?: boolean;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const scrolled = heroPassed;
@@ -30,7 +33,11 @@ export function SiteHeader({
     "font-body text-[15px] font-normal tracking-[0.02em] no-underline decoration-1 underline-offset-[6px] transition-colors duration-300";
 
   // Colour of logo and links while the header is transparent over the hero.
-  const overHero = lightHeroOnDesktop ? "text-background lg:text-forest" : "text-background";
+  const overHero = lightHero
+    ? "text-forest"
+    : lightHeroOnDesktop
+      ? "text-background lg:text-forest"
+      : "text-background";
 
   const desktopLinkClass = (isActive: boolean) => {
     const color = scrolled ? "text-forest" : overHero;
@@ -38,7 +45,7 @@ export function SiteHeader({
     return `${baseLinkClass} ${color} ${underline}`;
   };
 
-  const iconColor = scrolled ? "text-forest" : "text-background";
+  const iconColor = scrolled || lightHero ? "text-forest" : "text-background";
 
   return (
     <>
@@ -116,7 +123,9 @@ export function SiteHeader({
                 className={`rounded-full border px-5 py-2 text-xs font-medium uppercase tracking-[0.1em] transition-all duration-300 ${
                   scrolled
                     ? "border-gold text-gold hover:bg-forest hover:text-cream"
-                    : lightHeroOnDesktop
+                    : lightHero
+                      ? "border-forest text-forest hover:bg-forest hover:text-cream"
+                      : lightHeroOnDesktop
                       ? "border-background/70 text-background hover:bg-background hover:text-forest lg:border-forest lg:text-forest lg:hover:bg-forest lg:hover:text-cream"
                       : "border-background/70 text-background hover:bg-background hover:text-forest"
                 }`}

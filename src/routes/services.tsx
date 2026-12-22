@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -11,13 +11,22 @@ import { canonicalLink, shareMeta } from "@/lib/marketing";
 import { jsonLd, priceListSchema } from "@/lib/schema";
 import { GOOGLE_PROFILE_URL } from "@/lib/designs";
 import { REVIEW_TALLY, TOPIC_QUOTES } from "@/lib/reviews";
+import {
+  A_LA_CARTE,
+  LASHES,
+  MANICURES,
+  NAIL_SYSTEMS,
+  PEDICURES,
+  WAXING,
+  type MenuItem,
+} from "@/lib/menu";
 
 // Section photos: full width on phones/tablet, the 5/12 column on desktop.
 const SECTION_PHOTO_SIZES = "(min-width: 1024px) 480px, 100vw";
 
 const TITLE = "Nail Services & Prices · Belleva Nails, Denton TX";
 const DESCRIPTION =
-  "Real prices: CBD pedicures with organic lotion, manicures, Gel-X, builder gel, dip powder, acrylic, waxing and lashes at Belleva Nails in Denton, TX.";
+  "Real prices: pedicures with organic lotion, manicures, Gel-X, builder gel, dip powder, acrylic, waxing and lashes at Belleva Nails in Denton, TX.";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -53,22 +62,27 @@ function FadeUpSection({
   );
 }
 
-function CbdTag() {
+// Each menu group links to its own page (src/lib/service-pages.ts).
+const GROUP_PAGE: Record<string, { to: string; label: string }> = {
+  "Gel-X": { to: "/gel-x", label: "All about Gel-X" },
+  "Builder gel": { to: "/builder-gel", label: "All about builder gel" },
+  "Dip powder": { to: "/dip-powder", label: "All about dip powder" },
+  Acrylic: { to: "/acrylic-nails", label: "All about acrylic" },
+  "Gel / Shellac": { to: "/manicure", label: "All about gel manicures" },
+};
+
+function PageLink({ to, label, dark }: { to: string; label: string; dark?: boolean }) {
   return (
-    <span className="ml-3 align-middle text-[10px] uppercase tracking-[1.5px] text-gold">
-      Lab-tested CBD
-    </span>
+    <Link
+      to={to}
+      className={`mt-5 inline-block border-b pb-0.5 text-[12px] uppercase tracking-[0.16em] transition-colors hover:border-gold ${
+        dark ? "border-cream/40 text-cream" : "border-forest/40 text-forest"
+      }`}
+    >
+      {label} →
+    </Link>
   );
 }
-
-type MenuItem = {
-  number: string;
-  title: string;
-  price: string;
-  description: string;
-  cbd?: boolean;
-  note?: string;
-};
 
 function MenuIndex({ items, variant }: { items: MenuItem[]; variant: "dark" | "light" }) {
   const titleColor = variant === "dark" ? "text-cream" : "text-forest";
@@ -97,11 +111,6 @@ function MenuIndex({ items, variant }: { items: MenuItem[]; variant: "dark" | "l
                 · {item.price}
               </span>
             </p>
-            {item.cbd && (
-              <p className="mt-1 text-[10px] uppercase tracking-[1.5px] text-gold">
-                Lab-tested CBD
-              </p>
-            )}
             <p className={`mt-1.5 text-[15px] leading-[1.6] ${descColor}`}>{item.description}</p>
             {item.note && <p className="mt-2 text-[13px] leading-[1.6] text-gold">{item.note}</p>}
           </div>
@@ -133,203 +142,6 @@ function PriceList({
     </ul>
   );
 }
-
-const PEDICURES: MenuItem[] = [
-  {
-    number: "01",
-    title: "The Advance",
-    price: "$26 · 20 mins",
-    description:
-      "No massage, no ceremony. Trim, shape, cuticle care, polish, and you're back to your day. We won't take it personally.",
-  },
-  {
-    number: "02",
-    title: "The Basic",
-    price: "$33 · 30 mins",
-    description:
-      "Foot scrub, mud mask, callus care, and a proper massage with organic lotion. A classic for a reason.",
-  },
-  {
-    number: "03",
-    title: "The Deluxe",
-    price: "$45 · 45 mins",
-    description: "Hot stones, paraffin wax, and a 13-minute massage with a scent we pick for you.",
-  },
-  {
-    number: "04",
-    title: "The Elegant Belleva",
-    price: "$59 · 60 mins",
-    description:
-      "CBD gummies, drops or tea to start, then a 20-minute massage. Sixty minutes that feel like a long weekend.",
-    cbd: true,
-  },
-  {
-    number: "05",
-    title: "The Belleva Special",
-    price: "$73 · 60 mins",
-    description:
-      "A 28-minute massage with CBD oil and steam, paraffin, hot stones, and a small gift to take home.",
-    cbd: true,
-  },
-  {
-    number: "06",
-    title: "The Belleva Premium",
-    price: "$89 · 70–80 mins",
-    description:
-      "Opens with a jelly soak that turns the whole basin into wobble; clients ask for it by name. Then a 36-minute massage, neck and head included, steam, collagen socks or paraffin, and the gift gets an upgrade.",
-    cbd: true,
-  },
-];
-
-const MANICURES: MenuItem[] = [
-  {
-    number: "01",
-    title: "The Classic",
-    price: "$22 · 20 mins",
-    description: "Trim, shape, cuticle care, lotion massage, polish. Simple, done right.",
-  },
-  {
-    number: "02",
-    title: "The Deluxe",
-    price: "$39 · 30 mins",
-    description: "Adds mud mask, paraffin wax, hot towels, and a 12-minute massage.",
-  },
-  {
-    number: "03",
-    title: "The Belleva Premium",
-    price: "$52",
-    description:
-      "CBD to start, an 18-minute massage, paraffin, neck heat. Your hands, but the upgraded version.",
-    cbd: true,
-  },
-];
-
-const NAIL_SYSTEMS: {
-  name: string;
-  descriptor: string;
-  rows: [string, string][];
-}[] = [
-  {
-    name: "Gel-X",
-    descriptor:
-      "Soft-gel extensions shaped to you, no drilling. The set most of our designs are built on.",
-    rows: [
-      ["Short", "$65"],
-      ["Medium", "$70"],
-      ["Long", "$75"],
-    ],
-  },
-  {
-    name: "Builder gel",
-    descriptor:
-      "A strengthening overlay on your natural nail, for growing length without extensions.",
-    rows: [
-      ["Full set", "$55"],
-      ["Fill", "$50"],
-    ],
-  },
-  {
-    name: "Dip powder",
-    descriptor:
-      "Also called SNS. No UV, a hard finish that holds. Plus means the price rises with length and detail.",
-    rows: [
-      ["Color", "$42+"],
-      ["French", "$50+"],
-      ["French color tips", "$55+"],
-      ["Ombre", "$55+"],
-    ],
-  },
-  {
-    name: "Gel / Shellac",
-    descriptor: "Gel polish over a full manicure, in three levels of care.",
-    rows: [
-      ["Gel manicure", "$42"],
-      ["Signature", "$52"],
-      ["Belleva", "$65"],
-    ],
-  },
-  {
-    name: "Acrylic",
-    descriptor: "The classic structure. Fills every two to three weeks keep it clean.",
-    rows: [
-      ["Pink & white", "$65 (fill $55)"],
-      ["With gel polish", "$55 (fill $50)"],
-      ["With regular polish", "$45 (fill $40)"],
-    ],
-  },
-];
-
-const A_LA_CARTE: [string, string][] = [
-  ["Polish change hands", "$12"],
-  ["Polish change toes", "$16"],
-  ["Gel polish change hands", "$25"],
-  ["Gel polish change toes", "$30"],
-  ["Paraffin wax", "$9"],
-  ["Collagen sock or gloves", "$10"],
-  ["Add tips", "$5"],
-  ["Length", "from $5"],
-  ["Shape", "$5"],
-  ["3 colors", "$5"],
-  ["Cuticle trim", "$5"],
-  ["Add manicure", "$10"],
-  ["Chrome", "$15"],
-  ["Cat eye", "$20"],
-];
-
-const WAXING: { label: string; entries: [string, string][] }[] = [
-  {
-    label: "Face",
-    entries: [
-      ["Lip", "$10"],
-      ["Chin", "$10"],
-      ["Brow", "$12"],
-      ["Side burns", "$16"],
-      ["Full face", "from $42"],
-    ],
-  },
-  {
-    label: "Body",
-    entries: [
-      ["Underarm", "from $26"],
-      ["Half arm", "from $26"],
-      ["Full arm", "from $36"],
-      ["Half legs", "from $42"],
-      ["Full legs", "from $62"],
-      ["Stomach", "from $25"],
-      ["Chest", "from $36"],
-      ["Back", "from $36"],
-      ["Bikini", "from $42"],
-      ["Brazilian", "from $62"],
-    ],
-  },
-];
-
-const LASHES: { label: string; rows: [string, string][] }[] = [
-  {
-    label: "Classic",
-    rows: [
-      ["Full set", "$130"],
-      ["2-week fill", "from $65"],
-      ["3-week fill", "from $75"],
-    ],
-  },
-  {
-    label: "Volume",
-    rows: [
-      ["Full set", "$145"],
-      ["2-week fill", "from $70"],
-      ["3-week fill", "from $90"],
-    ],
-  },
-  {
-    label: "Mega Volume",
-    rows: [
-      ["Full set", "$180"],
-      ["2-week fill", "from $90"],
-      ["3-week fill", "from $95"],
-    ],
-  },
-];
 
 /** The menu above, grouped for Google's price list (src/lib/schema.ts). */
 function priceGroups() {
@@ -478,6 +290,9 @@ function ServicesPage() {
                         </div>
                       ))}
                     </div>
+                    {GROUP_PAGE[group.name] && (
+                      <PageLink to={GROUP_PAGE[group.name]!.to} label={GROUP_PAGE[group.name]!.label} />
+                    )}
                   </div>
                 ))}
               </div>
@@ -555,6 +370,7 @@ function ServicesPage() {
             </FadeUpSection>
             <FadeUpSection className="mt-10 lg:mt-0">
               <MenuIndex items={MANICURES} variant="dark" />
+              <PageLink to="/manicure" label="All about manicures" dark />
             </FadeUpSection>
           </div>
         </section>
@@ -571,8 +387,8 @@ function ServicesPage() {
                 Six ways to sit back.
               </h2>
               <p className="mt-4 max-w-[460px] text-[15px] leading-[1.6] text-forest/75">
-                Every pedicure finishes with a massage in organic lotion. Our CBD pedicures use
-                lab-tested CBD: scan the QR code on any bottle to read its lab report.
+                Every pedicure finishes with a massage in organic lotion. Our specialty products
+                are lab-tested: scan the QR code on any bottle to read its lab report.
               </p>
               <Img
                 image={IMAGES["services-pedicures"]}
@@ -586,6 +402,7 @@ function ServicesPage() {
               <p className="mt-6 text-[13px] leading-[1.6] text-gold">
                 For every Special or Premium, we donate $1 to United Way of Denton County.
               </p>
+              <PageLink to="/pedicure" label="All about pedicures" />
             </FadeUpSection>
           </div>
         </section>
@@ -708,12 +525,13 @@ function ServicesPage() {
                 </div>
                 <div className="border-t border-cream/12 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
                   <p className="text-[11px] uppercase tracking-[0.14em] text-gold lg:text-[12px] lg:text-gold-light">
-                    On CBD
+                    Good to know
                   </p>
                   <p className="mt-2 font-sans text-[16px] leading-[1.6] text-cream/85 lg:mt-3 lg:text-[18px] lg:leading-[1.65] lg:text-cream/90">
-                    CBD services are 18+ and not recommended during pregnancy or breastfeeding. Tell
-                    your tech about any allergies. Every batch is lab-tested: scan the QR code on
-                    the bottle to read its report.
+                    The Elegant, Special and Premium include add-ons for guests 18+ that aren't
+                    recommended during pregnancy or breastfeeding. Tell your tech about any
+                    allergies. Every specialty product is lab-tested: scan the QR code on the bottle
+                    to read its report.
                   </p>
                 </div>
               </div>
